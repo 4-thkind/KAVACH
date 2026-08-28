@@ -33,5 +33,9 @@ Thumbs.db
 # on purpose — reviewers should be able to read the dataset, the honest
 # metrics and a sample audit chain without running anything.
 
+# personal working notes — not part of the public repo
+docs/VIDEO_SCRIPT.md
+docs/SPEC.md
+
 # scratch
 /tmp/
