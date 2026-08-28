@@ -1,0 +1,13 @@
+{
+  "policy_version": "v1",
+  "ring_block_threshold": 0.7,
+  "ring_review_threshold": 0.5,
+  "return_hold_threshold": 0.436,
+  "return_review_threshold": 0.277,
+  "gross_margin": 0.2,
+  "verification_cost_inr": 15.0,
+  "return_logistics_cost_inr": 120.0,
+  "otp_max_attempts": 2,
+  "otp_expiry_minutes": 10,
+  "threshold_source": "75th/90th percentile of calibrated out-of-fold train probabilities"
+}

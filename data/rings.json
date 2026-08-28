@@ -1,0 +1,285 @@
+{
+  "seed": 42,
+  "note": "Ground truth for evaluation only. NEVER used as a training feature.",
+  "heldout_ring": "RING_4",
+  "rings": [
+    {
+      "ring_id": "RING_1",
+      "size": 11,
+      "shared_signals": {
+        "phone": [
+          "ORD_188",
+          "ORD_183",
+          "ORD_187",
+          "ORD_208",
+          "ORD_184",
+          "ORD_185",
+          "ORD_197",
+          "ORD_182"
+        ],
+        "device_id": [
+          "ORD_188",
+          "ORD_183",
+          "ORD_243",
+          "ORD_187",
+          "ORD_208",
+          "ORD_186",
+          "ORD_184",
+          "ORD_185",
+          "ORD_190",
+          "ORD_197",
+          "ORD_182"
+        ],
+        "address_fuzzy": [
+          "ORD_188",
+          "ORD_183",
+          "ORD_243",
+          "ORD_187",
+          "ORD_208",
+          "ORD_186",
+          "ORD_184",
+          "ORD_185",
+          "ORD_190",
+          "ORD_197",
+          "ORD_182"
+        ],
+        "pincode": [
+          "ORD_188",
+          "ORD_183",
+          "ORD_243",
+          "ORD_187",
+          "ORD_208",
+          "ORD_186",
+          "ORD_184",
+          "ORD_185",
+          "ORD_190",
+          "ORD_197",
+          "ORD_182"
+        ]
+      },
+      "base_address": "House 7, CG Road, Adyar, Patna",
+      "pincode": "800015",
+      "city_state": "Patna, Bihar",
+      "burst_start": "2026-08-17T10:00:00+00:00",
+      "category": "fashion",
+      "payment_method": "COD",
+      "members": [
+        "ORD_182",
+        "ORD_183",
+        "ORD_184",
+        "ORD_185",
+        "ORD_186",
+        "ORD_187",
+        "ORD_188",
+        "ORD_190",
+        "ORD_197",
+        "ORD_208",
+        "ORD_243"
+      ]
+    },
+    {
+      "ring_id": "RING_2",
+      "size": 9,
+      "shared_signals": {
+        "phone": [
+          "ORD_221",
+          "ORD_220",
+          "ORD_217",
+          "ORD_269",
+          "ORD_236",
+          "ORD_219",
+          "ORD_215",
+          "ORD_216",
+          "ORD_222"
+        ],
+        "vpa": [
+          "ORD_220",
+          "ORD_217",
+          "ORD_269",
+          "ORD_236",
+          "ORD_219",
+          "ORD_215",
+          "ORD_216",
+          "ORD_222"
+        ],
+        "address_fuzzy": [
+          "ORD_221",
+          "ORD_220",
+          "ORD_217",
+          "ORD_269",
+          "ORD_236",
+          "ORD_219",
+          "ORD_215",
+          "ORD_216",
+          "ORD_222"
+        ],
+        "pincode": [
+          "ORD_221",
+          "ORD_220",
+          "ORD_217",
+          "ORD_269",
+          "ORD_236",
+          "ORD_219",
+          "ORD_215",
+          "ORD_216",
+          "ORD_222"
+        ]
+      },
+      "base_address": "House 140, MG Road, Kothrud, Guwahati",
+      "pincode": "781020",
+      "city_state": "Guwahati, Assam",
+      "burst_start": "2026-08-18T12:00:00+00:00",
+      "category": "fashion",
+      "payment_method": "COD",
+      "members": [
+        "ORD_215",
+        "ORD_216",
+        "ORD_217",
+        "ORD_219",
+        "ORD_220",
+        "ORD_221",
+        "ORD_222",
+        "ORD_236",
+        "ORD_269"
+      ]
+    },
+    {
+      "ring_id": "RING_3",
+      "size": 10,
+      "shared_signals": {
+        "device_id": [
+          "ORD_231",
+          "ORD_229",
+          "ORD_224",
+          "ORD_230",
+          "ORD_271",
+          "ORD_225",
+          "ORD_227",
+          "ORD_232",
+          "ORD_226"
+        ],
+        "vpa": [
+          "ORD_229",
+          "ORD_224",
+          "ORD_230",
+          "ORD_271",
+          "ORD_225",
+          "ORD_227",
+          "ORD_232"
+        ],
+        "address_fuzzy": [
+          "ORD_231",
+          "ORD_229",
+          "ORD_224",
+          "ORD_230",
+          "ORD_271",
+          "ORD_225",
+          "ORD_227",
+          "ORD_232",
+          "ORD_226",
+          "ORD_228"
+        ],
+        "pincode": [
+          "ORD_231",
+          "ORD_229",
+          "ORD_224",
+          "ORD_230",
+          "ORD_271",
+          "ORD_225",
+          "ORD_227",
+          "ORD_232",
+          "ORD_226",
+          "ORD_228"
+        ]
+      },
+      "base_address": "House 31, CG Road, Malviya Nagar, Hyderabad",
+      "pincode": "500041",
+      "city_state": "Hyderabad, Telangana",
+      "burst_start": "2026-08-18T14:00:00+00:00",
+      "category": "fashion",
+      "payment_method": "COD",
+      "members": [
+        "ORD_224",
+        "ORD_225",
+        "ORD_226",
+        "ORD_227",
+        "ORD_228",
+        "ORD_229",
+        "ORD_230",
+        "ORD_231",
+        "ORD_232",
+        "ORD_271"
+      ]
+    },
+    {
+      "ring_id": "RING_4",
+      "size": 8,
+      "shared_signals": {
+        "phone": [
+          "ORD_099",
+          "ORD_134",
+          "ORD_095",
+          "ORD_097",
+          "ORD_096",
+          "ORD_101",
+          "ORD_102"
+        ],
+        "device_id": [
+          "ORD_099",
+          "ORD_134",
+          "ORD_095",
+          "ORD_097",
+          "ORD_096",
+          "ORD_101",
+          "ORD_098",
+          "ORD_102"
+        ],
+        "vpa": [
+          "ORD_099",
+          "ORD_134",
+          "ORD_095",
+          "ORD_096",
+          "ORD_101",
+          "ORD_098",
+          "ORD_102"
+        ],
+        "address_fuzzy": [
+          "ORD_099",
+          "ORD_134",
+          "ORD_095",
+          "ORD_097",
+          "ORD_096",
+          "ORD_101",
+          "ORD_098",
+          "ORD_102"
+        ],
+        "pincode": [
+          "ORD_099",
+          "ORD_134",
+          "ORD_095",
+          "ORD_097",
+          "ORD_096",
+          "ORD_101",
+          "ORD_098",
+          "ORD_102"
+        ]
+      },
+      "base_address": "House 157, Park Street, Bandra, Jaipur",
+      "pincode": "302042",
+      "city_state": "Jaipur, Rajasthan",
+      "burst_start": "2026-08-14T14:00:00+00:00",
+      "category": "fashion",
+      "payment_method": "COD",
+      "members": [
+        "ORD_095",
+        "ORD_096",
+        "ORD_097",
+        "ORD_098",
+        "ORD_099",
+        "ORD_101",
+        "ORD_102",
+        "ORD_134"
+      ]
+    }
+  ]
+}

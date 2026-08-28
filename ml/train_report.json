@@ -1,0 +1,54 @@
+{
+  "trained_at": "2026-08-27T19:23:33.346436+00:00",
+  "train_rows": 320,
+  "heldout_rows": 80,
+  "leakage_check": "passed - zero order_id overlap",
+  "return_model": {
+    "cv_5fold": {
+      "roc_auc": 0.7084,
+      "pr_auc": 0.4465,
+      "brier": 0.1602,
+      "f1_at_0.40": 0.432,
+      "precision_at_0.40": 0.5294,
+      "recall_at_0.40": 0.3649
+    },
+    "top_features": [
+      {
+        "feature": "pincode_velocity_24h",
+        "gain": 0.23410159349441528
+      },
+      {
+        "feature": "device_reuse_7d",
+        "gain": 0.13952437043190002
+      },
+      {
+        "feature": "is_cod",
+        "gain": 0.1296738088130951
+      },
+      {
+        "feature": "address_fuzzy_cluster_size",
+        "gain": 0.09639757871627808
+      },
+      {
+        "feature": "item_qty",
+        "gain": 0.07304517179727554
+      },
+      {
+        "feature": "days_since_customer_first_order",
+        "gain": 0.0648883506655693
+      },
+      {
+        "feature": "order_value",
+        "gain": 0.054781414568424225
+      },
+      {
+        "feature": "is_fashion",
+        "gain": 0.051717061549425125
+      }
+    ]
+  },
+  "ring_model": {
+    "components_found_in_train": 3,
+    "aux_lr_cv_roc_auc": 1.0
+  }
+}

@@ -1,0 +1,2935 @@
+{
+  "generated_at": "2026-08-27T19:44:18.734040+00:00",
+  "evaluated_on": "data/orders_heldout.csv",
+  "guarantee": "evaluate.py loads pre-trained artifacts and never calls .fit(); train/held-out order_id overlap asserted to be zero",
+  "dataset": {
+    "train_rows": 320,
+    "heldout_rows": 80,
+    "heldout_return_base_rate": 0.2125,
+    "heldout_ring_base_rate": 0.1,
+    "heldout_avg_order_value": 3320.33,
+    "fully_held_out_ring": "RING_4"
+  },
+  "model": {
+    "return_risk": "XGBClassifier(max_depth=2, n_estimators=200, lr=0.06) + sigmoid (Platt) calibration",
+    "trained_at": "2026-08-27T19:23:33.250913+00:00",
+    "train_cv_5fold": {
+      "roc_auc": 0.7084,
+      "pr_auc": 0.4465,
+      "brier": 0.1602,
+      "f1_at_0.40": 0.432,
+      "precision_at_0.40": 0.5294,
+      "recall_at_0.40": 0.3649
+    },
+    "feature_importances": [
+      {
+        "feature": "pincode_velocity_24h",
+        "gain": 0.23410159349441528
+      },
+      {
+        "feature": "device_reuse_7d",
+        "gain": 0.13952437043190002
+      },
+      {
+        "feature": "is_cod",
+        "gain": 0.1296738088130951
+      },
+      {
+        "feature": "address_fuzzy_cluster_size",
+        "gain": 0.09639757871627808
+      },
+      {
+        "feature": "item_qty",
+        "gain": 0.07304517179727554
+      },
+      {
+        "feature": "days_since_customer_first_order",
+        "gain": 0.0648883506655693
+      },
+      {
+        "feature": "order_value",
+        "gain": 0.054781414568424225
+      },
+      {
+        "feature": "is_fashion",
+        "gain": 0.051717061549425125
+      },
+      {
+        "feature": "hour",
+        "gain": 0.044812507927417755
+      },
+      {
+        "feature": "ship_distance_km",
+        "gain": 0.040117233991622925
+      }
+    ]
+  },
+  "return_risk": {
+    "roc_auc": 0.6387,
+    "pr_auc": 0.4608,
+    "brier": 0.1567,
+    "positives": 17,
+    "thresholds": {
+      "0.40": {
+        "precision": 0.5455,
+        "recall": 0.3529,
+        "f1": 0.4286,
+        "confusion_matrix": {
+          "tn": 58,
+          "fp": 5,
+          "fn": 11,
+          "tp": 6
+        },
+        "fp_cost": {
+          "false_positives": 5,
+          "avg_order_value": 4412.14,
+          "gross_margin": 0.2,
+          "lost_margin_inr": 4412.14,
+          "verification_cost_inr": 75.0,
+          "total_inr": 4487.14,
+          "formula": "5 FP x Rs 4,412 x 20% + 5 x Rs 15"
+        }
+      },
+      "0.65": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "confusion_matrix": {
+          "tn": 63,
+          "fp": 0,
+          "fn": 17,
+          "tp": 0
+        },
+        "fp_cost": {
+          "false_positives": 0,
+          "avg_order_value": 3320.33,
+          "gross_margin": 0.2,
+          "lost_margin_inr": 0.0,
+          "verification_cost_inr": 0.0,
+          "total_inr": 0.0,
+          "formula": "0 FP x Rs 3,320 x 20% + 0 x Rs 15"
+        }
+      }
+    },
+    "sweep": [
+      {
+        "threshold": 0.2,
+        "precision": 0.2581,
+        "recall": 0.4706,
+        "f1": 0.3333,
+        "flagged": 31,
+        "tn": 40,
+        "fp": 23,
+        "fn": 9,
+        "tp": 8,
+        "fp_cost_inr": 15250.41,
+        "missed_return_cost_inr": 7056.6,
+        "net_cost_inr": 22307.01
+      },
+      {
+        "threshold": 0.25,
+        "precision": 0.3077,
+        "recall": 0.4706,
+        "f1": 0.3721,
+        "flagged": 26,
+        "tn": 45,
+        "fp": 18,
+        "fn": 9,
+        "tp": 8,
+        "fp_cost_inr": 12026.37,
+        "missed_return_cost_inr": 7056.6,
+        "net_cost_inr": 19082.97
+      },
+      {
+        "threshold": 0.3,
+        "precision": 0.3333,
+        "recall": 0.3529,
+        "f1": 0.3429,
+        "flagged": 18,
+        "tn": 51,
+        "fp": 12,
+        "fn": 11,
+        "tp": 6,
+        "fp_cost_inr": 9302.1,
+        "missed_return_cost_inr": 8624.73,
+        "net_cost_inr": 17926.83
+      },
+      {
+        "threshold": 0.35,
+        "precision": 0.4,
+        "recall": 0.3529,
+        "f1": 0.375,
+        "flagged": 15,
+        "tn": 54,
+        "fp": 9,
+        "fn": 11,
+        "tp": 6,
+        "fp_cost_inr": 8080.59,
+        "missed_return_cost_inr": 8624.73,
+        "net_cost_inr": 16705.32
+      },
+      {
+        "threshold": 0.4,
+        "precision": 0.5455,
+        "recall": 0.3529,
+        "f1": 0.4286,
+        "flagged": 11,
+        "tn": 58,
+        "fp": 5,
+        "fn": 11,
+        "tp": 6,
+        "fp_cost_inr": 4487.14,
+        "missed_return_cost_inr": 8624.73,
+        "net_cost_inr": 13111.87
+      },
+      {
+        "threshold": 0.45,
+        "precision": 0.6,
+        "recall": 0.1765,
+        "f1": 0.2727,
+        "flagged": 5,
+        "tn": 61,
+        "fp": 2,
+        "fn": 14,
+        "tp": 3,
+        "fp_cost_inr": 1787.48,
+        "missed_return_cost_inr": 10976.93,
+        "net_cost_inr": 12764.41
+      },
+      {
+        "threshold": 0.5,
+        "precision": 0.75,
+        "recall": 0.1765,
+        "f1": 0.2857,
+        "flagged": 4,
+        "tn": 62,
+        "fp": 1,
+        "fn": 14,
+        "tp": 3,
+        "fp_cost_inr": 1203.62,
+        "missed_return_cost_inr": 10976.93,
+        "net_cost_inr": 12180.55
+      },
+      {
+        "threshold": 0.55,
+        "precision": 1.0,
+        "recall": 0.1176,
+        "f1": 0.2105,
+        "flagged": 2,
+        "tn": 63,
+        "fp": 0,
+        "fn": 15,
+        "tp": 2,
+        "fp_cost_inr": 0.0,
+        "missed_return_cost_inr": 11760.99,
+        "net_cost_inr": 11760.99
+      },
+      {
+        "threshold": 0.6,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "flagged": 0,
+        "tn": 63,
+        "fp": 0,
+        "fn": 17,
+        "tp": 0,
+        "fp_cost_inr": 0.0,
+        "missed_return_cost_inr": 13329.12,
+        "net_cost_inr": 13329.12
+      },
+      {
+        "threshold": 0.65,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "flagged": 0,
+        "tn": 63,
+        "fp": 0,
+        "fn": 17,
+        "tp": 0,
+        "fp_cost_inr": 0.0,
+        "missed_return_cost_inr": 13329.12,
+        "net_cost_inr": 13329.12
+      },
+      {
+        "threshold": 0.7,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "flagged": 0,
+        "tn": 63,
+        "fp": 0,
+        "fn": 17,
+        "tp": 0,
+        "fp_cost_inr": 0.0,
+        "missed_return_cost_inr": 13329.12,
+        "net_cost_inr": 13329.12
+      },
+      {
+        "threshold": 0.75,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "flagged": 0,
+        "tn": 63,
+        "fp": 0,
+        "fn": 17,
+        "tp": 0,
+        "fp_cost_inr": 0.0,
+        "missed_return_cost_inr": 13329.12,
+        "net_cost_inr": 13329.12
+      },
+      {
+        "threshold": 0.8,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "flagged": 0,
+        "tn": 63,
+        "fp": 0,
+        "fn": 17,
+        "tp": 0,
+        "fp_cost_inr": 0.0,
+        "missed_return_cost_inr": 13329.12,
+        "net_cost_inr": 13329.12
+      }
+    ],
+    "pr_curve": [
+      {
+        "recall": 1.0,
+        "precision": 0.2125
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.2152
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.2179
+      },
+      {
+        "recall": 1.0,
+        "precision": 0.2208
+      },
+      {
+        "recall": 0.9412,
+        "precision": 0.2105
+      },
+      {
+        "recall": 0.9412,
+        "precision": 0.2133
+      },
+      {
+        "recall": 0.9412,
+        "precision": 0.2162
+      },
+      {
+        "recall": 0.9412,
+        "precision": 0.2192
+      },
+      {
+        "recall": 0.9412,
+        "precision": 0.2222
+      },
+      {
+        "recall": 0.9412,
+        "precision": 0.2254
+      },
+      {
+        "recall": 0.9412,
+        "precision": 0.2286
+      },
+      {
+        "recall": 0.8824,
+        "precision": 0.2174
+      },
+      {
+        "recall": 0.8824,
+        "precision": 0.2206
+      },
+      {
+        "recall": 0.8824,
+        "precision": 0.2239
+      },
+      {
+        "recall": 0.8824,
+        "precision": 0.2273
+      },
+      {
+        "recall": 0.8824,
+        "precision": 0.2308
+      },
+      {
+        "recall": 0.8824,
+        "precision": 0.2344
+      },
+      {
+        "recall": 0.8824,
+        "precision": 0.2381
+      },
+      {
+        "recall": 0.8824,
+        "precision": 0.2419
+      },
+      {
+        "recall": 0.8824,
+        "precision": 0.2459
+      },
+      {
+        "recall": 0.8824,
+        "precision": 0.25
+      },
+      {
+        "recall": 0.8824,
+        "precision": 0.2542
+      },
+      {
+        "recall": 0.8824,
+        "precision": 0.2586
+      },
+      {
+        "recall": 0.8824,
+        "precision": 0.2632
+      },
+      {
+        "recall": 0.8824,
+        "precision": 0.2679
+      },
+      {
+        "recall": 0.8824,
+        "precision": 0.2727
+      },
+      {
+        "recall": 0.8824,
+        "precision": 0.2778
+      },
+      {
+        "recall": 0.8824,
+        "precision": 0.283
+      },
+      {
+        "recall": 0.8235,
+        "precision": 0.2692
+      },
+      {
+        "recall": 0.8235,
+        "precision": 0.2745
+      },
+      {
+        "recall": 0.7647,
+        "precision": 0.26
+      },
+      {
+        "recall": 0.7647,
+        "precision": 0.2653
+      },
+      {
+        "recall": 0.7059,
+        "precision": 0.25
+      },
+      {
+        "recall": 0.6471,
+        "precision": 0.234
+      },
+      {
+        "recall": 0.6471,
+        "precision": 0.2391
+      },
+      {
+        "recall": 0.6471,
+        "precision": 0.2444
+      },
+      {
+        "recall": 0.5882,
+        "precision": 0.2273
+      },
+      {
+        "recall": 0.5882,
+        "precision": 0.2326
+      },
+      {
+        "recall": 0.5882,
+        "precision": 0.2381
+      },
+      {
+        "recall": 0.5294,
+        "precision": 0.2195
+      },
+      {
+        "recall": 0.5294,
+        "precision": 0.225
+      },
+      {
+        "recall": 0.5294,
+        "precision": 0.2308
+      },
+      {
+        "recall": 0.5294,
+        "precision": 0.2368
+      },
+      {
+        "recall": 0.5294,
+        "precision": 0.2432
+      },
+      {
+        "recall": 0.5294,
+        "precision": 0.25
+      },
+      {
+        "recall": 0.5294,
+        "precision": 0.2571
+      },
+      {
+        "recall": 0.5294,
+        "precision": 0.2647
+      },
+      {
+        "recall": 0.5294,
+        "precision": 0.2727
+      },
+      {
+        "recall": 0.5294,
+        "precision": 0.2812
+      },
+      {
+        "recall": 0.4706,
+        "precision": 0.2581
+      },
+      {
+        "recall": 0.4706,
+        "precision": 0.2667
+      },
+      {
+        "recall": 0.4706,
+        "precision": 0.2759
+      },
+      {
+        "recall": 0.4706,
+        "precision": 0.2857
+      },
+      {
+        "recall": 0.4706,
+        "precision": 0.2963
+      },
+      {
+        "recall": 0.4706,
+        "precision": 0.3077
+      },
+      {
+        "recall": 0.4706,
+        "precision": 0.32
+      },
+      {
+        "recall": 0.4706,
+        "precision": 0.3333
+      },
+      {
+        "recall": 0.4118,
+        "precision": 0.3043
+      },
+      {
+        "recall": 0.4118,
+        "precision": 0.3182
+      },
+      {
+        "recall": 0.4118,
+        "precision": 0.3333
+      },
+      {
+        "recall": 0.3529,
+        "precision": 0.3
+      },
+      {
+        "recall": 0.3529,
+        "precision": 0.3158
+      },
+      {
+        "recall": 0.3529,
+        "precision": 0.3333
+      },
+      {
+        "recall": 0.3529,
+        "precision": 0.3529
+      },
+      {
+        "recall": 0.3529,
+        "precision": 0.375
+      },
+      {
+        "recall": 0.3529,
+        "precision": 0.4
+      },
+      {
+        "recall": 0.3529,
+        "precision": 0.4286
+      },
+      {
+        "recall": 0.3529,
+        "precision": 0.4615
+      },
+      {
+        "recall": 0.3529,
+        "precision": 0.5
+      },
+      {
+        "recall": 0.3529,
+        "precision": 0.5455
+      },
+      {
+        "recall": 0.3529,
+        "precision": 0.6
+      },
+      {
+        "recall": 0.3529,
+        "precision": 0.6667
+      },
+      {
+        "recall": 0.3529,
+        "precision": 0.75
+      },
+      {
+        "recall": 0.2941,
+        "precision": 0.7143
+      },
+      {
+        "recall": 0.2353,
+        "precision": 0.6667
+      },
+      {
+        "recall": 0.1765,
+        "precision": 0.6
+      },
+      {
+        "recall": 0.1765,
+        "precision": 0.75
+      },
+      {
+        "recall": 0.1176,
+        "precision": 0.6667
+      },
+      {
+        "recall": 0.1176,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.0588,
+        "precision": 1.0
+      },
+      {
+        "recall": 0.0,
+        "precision": 1.0
+      }
+    ],
+    "roc_curve": [
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.0588
+      },
+      {
+        "fpr": 0.0,
+        "tpr": 0.1176
+      },
+      {
+        "fpr": 0.0159,
+        "tpr": 0.1176
+      },
+      {
+        "fpr": 0.0159,
+        "tpr": 0.1765
+      },
+      {
+        "fpr": 0.0317,
+        "tpr": 0.1765
+      },
+      {
+        "fpr": 0.0317,
+        "tpr": 0.3529
+      },
+      {
+        "fpr": 0.2222,
+        "tpr": 0.3529
+      },
+      {
+        "fpr": 0.2222,
+        "tpr": 0.4118
+      },
+      {
+        "fpr": 0.254,
+        "tpr": 0.4118
+      },
+      {
+        "fpr": 0.254,
+        "tpr": 0.4706
+      },
+      {
+        "fpr": 0.3651,
+        "tpr": 0.4706
+      },
+      {
+        "fpr": 0.3651,
+        "tpr": 0.5294
+      },
+      {
+        "fpr": 0.5079,
+        "tpr": 0.5294
+      },
+      {
+        "fpr": 0.5079,
+        "tpr": 0.5882
+      },
+      {
+        "fpr": 0.5397,
+        "tpr": 0.5882
+      },
+      {
+        "fpr": 0.5397,
+        "tpr": 0.6471
+      },
+      {
+        "fpr": 0.5714,
+        "tpr": 0.6471
+      },
+      {
+        "fpr": 0.5714,
+        "tpr": 0.7647
+      },
+      {
+        "fpr": 0.5873,
+        "tpr": 0.7647
+      },
+      {
+        "fpr": 0.5873,
+        "tpr": 0.8235
+      },
+      {
+        "fpr": 0.6032,
+        "tpr": 0.8235
+      },
+      {
+        "fpr": 0.6032,
+        "tpr": 0.8824
+      },
+      {
+        "fpr": 0.8571,
+        "tpr": 0.8824
+      },
+      {
+        "fpr": 0.8571,
+        "tpr": 0.9412
+      },
+      {
+        "fpr": 0.9524,
+        "tpr": 0.9412
+      },
+      {
+        "fpr": 0.9524,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      }
+    ]
+  },
+  "abuse_ring": {
+    "order_level": {
+      "precision": 0.8889,
+      "recall": 1.0,
+      "f1": 0.9412,
+      "confusion_matrix": {
+        "tn": 71,
+        "fp": 1,
+        "fn": 0,
+        "tp": 8
+      }
+    },
+    "detected_components": 1,
+    "ground_truth_rings_in_heldout": 1,
+    "rings_caught": 1,
+    "ring_level": [
+      {
+        "truth_ring": "RING_4",
+        "members_in_heldout": [
+          "ORD_095",
+          "ORD_096",
+          "ORD_097",
+          "ORD_098",
+          "ORD_099",
+          "ORD_101",
+          "ORD_102",
+          "ORD_134"
+        ],
+        "detected_ring": "RING_01",
+        "detected_members": [
+          "ORD_GOOD_042",
+          "ORD_095",
+          "ORD_096",
+          "ORD_097",
+          "ORD_098",
+          "ORD_099",
+          "ORD_101",
+          "ORD_102",
+          "ORD_134"
+        ],
+        "ring_score": 0.7749,
+        "jaccard": 0.8889,
+        "member_recall": 1.0,
+        "caught": true
+      }
+    ],
+    "spurious_components": [],
+    "detected": [
+      {
+        "ring_id": "RING_01",
+        "size": 9,
+        "ring_score": 0.7749,
+        "signal_types": [
+          "address_fuzzy",
+          "device_id",
+          "phone",
+          "vpa"
+        ],
+        "span_hours": 18.77,
+        "cod_ratio": 1.0,
+        "total_value": 41562.15,
+        "members": [
+          "ORD_GOOD_042",
+          "ORD_095",
+          "ORD_096",
+          "ORD_097",
+          "ORD_098",
+          "ORD_099",
+          "ORD_101",
+          "ORD_102",
+          "ORD_134"
+        ],
+        "reasons": [
+          "9 orders linked into one cluster within 18.8h",
+          "9 orders share a fuzzy-matched address",
+          "8 orders share a device fingerprint",
+          "7 orders share a phone number",
+          "7 orders share a UPI VPA",
+          "100% Cash on Delivery - no prepaid risk to the abuser"
+        ]
+      }
+    ]
+  },
+  "policy": {
+    "policy_version": "v1",
+    "ring_block_threshold": 0.7,
+    "ring_review_threshold": 0.5,
+    "return_hold_threshold": 0.436,
+    "return_review_threshold": 0.277,
+    "gross_margin": 0.2,
+    "verification_cost_inr": 15.0,
+    "decision_counts": {
+      "allow": 57,
+      "review": 14,
+      "hold_for_verification": 0,
+      "block": 9
+    },
+    "friction_rate": 0.2875,
+    "policy_false_positives": 11,
+    "policy_false_negatives": 9,
+    "false_positive_cost": {
+      "false_positives": 11,
+      "avg_order_value": 3364.09,
+      "gross_margin": 0.2,
+      "lost_margin_inr": 7401.0,
+      "verification_cost_inr": 0.0,
+      "total_inr": 7401.0,
+      "formula": "11 FP x Rs 3,364 x 20% + 0 x Rs 15"
+    }
+  },
+  "false_positive_cost": {
+    "at_0.40": {
+      "false_positives": 5,
+      "avg_order_value": 4412.14,
+      "gross_margin": 0.2,
+      "lost_margin_inr": 4412.14,
+      "verification_cost_inr": 75.0,
+      "total_inr": 4487.14,
+      "formula": "5 FP x Rs 4,412 x 20% + 5 x Rs 15"
+    },
+    "at_0.65": {
+      "false_positives": 0,
+      "avg_order_value": 3320.33,
+      "gross_margin": 0.2,
+      "lost_margin_inr": 0.0,
+      "verification_cost_inr": 0.0,
+      "total_inr": 0.0,
+      "formula": "0 FP x Rs 3,320 x 20% + 0 x Rs 15"
+    },
+    "policy_level": {
+      "false_positives": 11,
+      "avg_order_value": 3364.09,
+      "gross_margin": 0.2,
+      "lost_margin_inr": 7401.0,
+      "verification_cost_inr": 0.0,
+      "total_inr": 7401.0,
+      "formula": "11 FP x Rs 3,364 x 20% + 0 x Rs 15"
+    }
+  },
+  "failure_analysis": {
+    "false_positives": [
+      {
+        "order_id": "ORD_134",
+        "return_prob": 0.543,
+        "decision": "block",
+        "label_return": 0,
+        "label_abuse_ring": 1,
+        "order_value": 5943.12,
+        "payment_method": "COD",
+        "city_state": "Jaipur, Rajasthan",
+        "reasons": [
+          "Abuse-ring score 0.77 >= block threshold 0.70",
+          "Return driver: address matches other recent orders (fuzzy) (9)",
+          "Return driver: Cash on Delivery (yes)",
+          "Return driver: burst of orders to the same pincode in 24h (8)"
+        ],
+        "top_contributions": [
+          {
+            "feature": "address_fuzzy_cluster_size",
+            "value": 9.0,
+            "contribution": 0.6186461448669434
+          },
+          {
+            "feature": "is_cod",
+            "value": 1.0,
+            "contribution": 0.5311498641967773
+          },
+          {
+            "feature": "hour",
+            "value": 5.0,
+            "contribution": 0.3722131848335266
+          },
+          {
+            "feature": "pincode_velocity_24h",
+            "value": 8.0,
+            "contribution": 0.3552757799625397
+          }
+        ]
+      },
+      {
+        "order_id": "ORD_102",
+        "return_prob": 0.4713,
+        "decision": "block",
+        "label_return": 0,
+        "label_abuse_ring": 1,
+        "order_value": 2844.28,
+        "payment_method": "COD",
+        "city_state": "Jaipur, Rajasthan",
+        "reasons": [
+          "Abuse-ring score 0.77 >= block threshold 0.70",
+          "Return driver: address matches other recent orders (fuzzy) (8)",
+          "Return driver: Cash on Delivery (yes)",
+          "Return driver: burst of orders to the same pincode in 24h (7)"
+        ],
+        "top_contributions": [
+          {
+            "feature": "address_fuzzy_cluster_size",
+            "value": 8.0,
+            "contribution": 0.7124205231666565
+          },
+          {
+            "feature": "is_cod",
+            "value": 1.0,
+            "contribution": 0.5370816588401794
+          },
+          {
+            "feature": "pincode_velocity_24h",
+            "value": 7.0,
+            "contribution": 0.41060149669647217
+          },
+          {
+            "feature": "device_reuse_7d",
+            "value": 6.0,
+            "contribution": 0.19985361397266388
+          }
+        ]
+      }
+    ],
+    "false_negatives": [
+      {
+        "order_id": "ORD_250",
+        "return_prob": 0.4318,
+        "decision": "review",
+        "label_return": 1,
+        "label_abuse_ring": 0,
+        "order_value": 4378.0,
+        "payment_method": "COD",
+        "city_state": "Mumbai, Maharashtra",
+        "reasons": [
+          "Return probability 0.43 >= review threshold 0.28",
+          "Return driver: Cash on Delivery (yes)",
+          "Return driver: fashion category (high return base rate) (yes)",
+          "Return driver: customer account age (new customer)"
+        ],
+        "top_contributions": [
+          {
+            "feature": "is_cod",
+            "value": 1.0,
+            "contribution": 0.4764392375946045
+          },
+          {
+            "feature": "hour",
+            "value": 10.0,
+            "contribution": 0.4690569043159485
+          },
+          {
+            "feature": "is_fashion",
+            "value": 1.0,
+            "contribution": 0.19784459471702576
+          },
+          {
+            "feature": "address_fuzzy_cluster_size",
+            "value": 2.0,
+            "contribution": -0.16472552716732025
+          }
+        ]
+      },
+      {
+        "order_id": "ORD_352",
+        "return_prob": 0.4318,
+        "decision": "review",
+        "label_return": 1,
+        "label_abuse_ring": 0,
+        "order_value": 615.38,
+        "payment_method": "COD",
+        "city_state": "Pune, Maharashtra",
+        "reasons": [
+          "Return probability 0.43 >= review threshold 0.28",
+          "Return driver: order value (Rs 615)",
+          "Return driver: Cash on Delivery (yes)",
+          "Return driver: shipping distance from hub (735 km)"
+        ],
+        "top_contributions": [
+          {
+            "feature": "order_value",
+            "value": 615.38,
+            "contribution": 1.0870665311813354
+          },
+          {
+            "feature": "is_cod",
+            "value": 1.0,
+            "contribution": 0.37409842014312744
+          },
+          {
+            "feature": "address_fuzzy_cluster_size",
+            "value": 1.0,
+            "contribution": -0.1815640777349472
+          },
+          {
+            "feature": "ship_distance_km",
+            "value": 734.9,
+            "contribution": 0.16991299390792847
+          }
+        ]
+      },
+      {
+        "order_id": "ORD_052",
+        "return_prob": 0.4317,
+        "decision": "review",
+        "label_return": 1,
+        "label_abuse_ring": 0,
+        "order_value": 818.49,
+        "payment_method": "COD",
+        "city_state": "Bengaluru, Karnataka",
+        "reasons": [
+          "Return probability 0.43 >= review threshold 0.28",
+          "Return driver: order value (Rs 818)",
+          "Return driver: Cash on Delivery (yes)",
+          "Return driver: customer account age (new customer)"
+        ],
+        "top_contributions": [
+          {
+            "feature": "order_value",
+            "value": 818.49,
+            "contribution": 1.0027462244033813
+          },
+          {
+            "feature": "is_cod",
+            "value": 1.0,
+            "contribution": 0.40074652433395386
+          },
+          {
+            "feature": "address_fuzzy_cluster_size",
+            "value": 1.0,
+            "contribution": -0.1929330676794052
+          },
+          {
+            "feature": "ship_distance_km",
+            "value": 0.0,
+            "contribution": -0.12658396363258362
+          }
+        ]
+      },
+      {
+        "order_id": "ORD_370",
+        "return_prob": 0.2945,
+        "decision": "review",
+        "label_return": 1,
+        "label_abuse_ring": 0,
+        "order_value": 2157.22,
+        "payment_method": "COD",
+        "city_state": "Indore, Madhya Pradesh",
+        "reasons": [
+          "Return probability 0.29 >= review threshold 0.28",
+          "Return driver: Cash on Delivery (yes)",
+          "Return driver: shipping distance from hub (1,100 km)",
+          "Return driver: order value (Rs 2,157)"
+        ],
+        "top_contributions": [
+          {
+            "feature": "is_cod",
+            "value": 1.0,
+            "contribution": 0.4559786319732666
+          },
+          {
+            "feature": "address_fuzzy_cluster_size",
+            "value": 1.0,
+            "contribution": -0.20294108986854553
+          },
+          {
+            "feature": "is_fashion",
+            "value": 0.0,
+            "contribution": -0.19597098231315613
+          },
+          {
+            "feature": "ship_distance_km",
+            "value": 1099.5,
+            "contribution": 0.19546949863433838
+          }
+        ]
+      },
+      {
+        "order_id": "ORD_277",
+        "return_prob": 0.2598,
+        "decision": "allow",
+        "label_return": 1,
+        "label_abuse_ring": 0,
+        "order_value": 3089.98,
+        "payment_method": "COD",
+        "city_state": "Indore, Madhya Pradesh",
+        "reasons": [
+          "Return probability 0.26 below review threshold 0.28; no ring linkage",
+          "Return driver: Cash on Delivery (yes)",
+          "Return driver: shipping distance from hub (1,100 km)",
+          "Return driver: fashion category (high return base rate) (yes)"
+        ],
+        "top_contributions": [
+          {
+            "feature": "order_value",
+            "value": 3089.98,
+            "contribution": -0.625373363494873
+          },
+          {
+            "feature": "is_cod",
+            "value": 1.0,
+            "contribution": 0.46920666098594666
+          },
+          {
+            "feature": "hour",
+            "value": 10.0,
+            "contribution": 0.46166107058525085
+          },
+          {
+            "feature": "address_fuzzy_cluster_size",
+            "value": 1.0,
+            "contribution": -0.19525831937789917
+          }
+        ]
+      }
+    ],
+    "note": "These are real held-out mistakes, listed unedited. ORD_GOOD_042 is a deliberately planted good customer whose surface signals mimic abuse - see the human-override flow."
+  },
+  "limitations": [
+    "Return-Risk ROC-AUC is 0.6-0.75, not 0.95. The synthetic generator encodes genuinely noisy behaviour (a COD+fashion+high-value+far order returns 40% of the time, not 100%), so a large part of the label is irreducible. A model reporting 0.95 here would be memorising, not learning.",
+    "Only 80 held-out rows and ~17 positives. Every metric carries a wide confidence interval; a single order moves precision by ~5 points.",
+    "The Sentinel needs >=3 linked orders. A lone abuser using a fresh phone, device, VPA and address on every order is invisible to graph detection - it is caught, if at all, only by the Return-Risk model.",
+    "Historical features are computed within the scoring batch. A 14-day window gives thin history; a real merchant with 6 months of data would see materially stronger customer_prior_returns and cod_ratio_per_phone signals.",
+    "Address fuzzy matching is tuned to Indian address abbreviations (H.No / Rd / Ngr). Genuinely new transliterations or a different script would drop below the 85 threshold and break the linkage.",
+    "Chargeback outcomes are simulated. Real issuer chargeback reason codes and timelines are not modelled - the evidence packet demonstrates the workflow, not a validated win rate."
+  ],
+  "heldout_rows": [
+    {
+      "order_id": "ORD_013",
+      "created_at": "2026-08-10 17:00:42+00:00",
+      "order_value": 635.34,
+      "payment_method": "COD",
+      "city_state": "Delhi, Delhi",
+      "pincode": "110066",
+      "return_prob": 0.2577,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.26 below review threshold 0.28; no ring linkage",
+        "Return driver: order value (Rs 635)",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: customer account age (new customer)"
+      ]
+    },
+    {
+      "order_id": "ORD_025",
+      "created_at": "2026-08-11 15:47:42+00:00",
+      "order_value": 1416.35,
+      "payment_method": "prepaid_upi",
+      "city_state": "Guwahati, Assam",
+      "pincode": "781038",
+      "return_prob": 0.1173,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.12 below review threshold 0.28; no ring linkage",
+        "Return driver: customer account age (new customer)",
+        "Return driver: high value order (> Rs 3,000) (no)"
+      ]
+    },
+    {
+      "order_id": "ORD_027",
+      "created_at": "2026-08-11 19:51:23+00:00",
+      "order_value": 4784.72,
+      "payment_method": "prepaid_card",
+      "city_state": "Bengaluru, Karnataka",
+      "pincode": "560075",
+      "return_prob": 0.1202,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 1,
+      "reasons": [
+        "Return probability 0.12 below review threshold 0.28; no ring linkage",
+        "Return driver: fashion category (high return base rate) (yes)",
+        "Return driver: customer account age (new customer)"
+      ]
+    },
+    {
+      "order_id": "ORD_028",
+      "created_at": "2026-08-11 20:16:29+00:00",
+      "order_value": 3790.82,
+      "payment_method": "COD",
+      "city_state": "Kolkata, West Bengal",
+      "pincode": "700063",
+      "return_prob": 0.1469,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 1,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.15 below review threshold 0.28; no ring linkage",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: fashion category (high return base rate) (yes)",
+        "Return driver: customer account age (new customer)"
+      ]
+    },
+    {
+      "order_id": "ORD_032",
+      "created_at": "2026-08-11 21:52:24+00:00",
+      "order_value": 877.63,
+      "payment_method": "prepaid_upi",
+      "city_state": "Kolkata, West Bengal",
+      "pincode": "700086",
+      "return_prob": 0.2537,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.25 below review threshold 0.28; no ring linkage",
+        "Return driver: order value (Rs 878)",
+        "Return driver: customer account age (new customer)",
+        "Return driver: shipping distance from hub (1,561 km)"
+      ]
+    },
+    {
+      "order_id": "ORD_037",
+      "created_at": "2026-08-12 06:41:49+00:00",
+      "order_value": 4658.24,
+      "payment_method": "prepaid_card",
+      "city_state": "Kochi, Kerala",
+      "pincode": "682021",
+      "return_prob": 0.1409,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.14 below review threshold 0.28; no ring linkage",
+        "Return driver: shipping distance from hub (368 km)",
+        "Return driver: customer account age (new customer)"
+      ]
+    },
+    {
+      "order_id": "ORD_040",
+      "created_at": "2026-08-12 10:24:18+00:00",
+      "order_value": 3984.86,
+      "payment_method": "prepaid_upi",
+      "city_state": "Mumbai, Maharashtra",
+      "pincode": "400054",
+      "return_prob": 0.1575,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 1,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.16 below review threshold 0.28; no ring linkage",
+        "Return driver: fashion category (high return base rate) (yes)",
+        "Return driver: shipping distance from hub (845 km)",
+        "Return driver: customer account age (new customer)"
+      ]
+    },
+    {
+      "order_id": "ORD_041",
+      "created_at": "2026-08-12 15:00:24+00:00",
+      "order_value": 3669.26,
+      "payment_method": "COD",
+      "city_state": "Ahmedabad, Gujarat",
+      "pincode": "380006",
+      "return_prob": 0.1696,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.17 below review threshold 0.28; no ring linkage",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: fashion category (high return base rate) (yes)",
+        "Return driver: customer account age (new customer)"
+      ]
+    },
+    {
+      "order_id": "ORD_042",
+      "created_at": "2026-08-12 16:03:31+00:00",
+      "order_value": 2796.77,
+      "payment_method": "prepaid_card",
+      "city_state": "Ahmedabad, Gujarat",
+      "pincode": "380009",
+      "return_prob": 0.1289,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.13 below review threshold 0.28; no ring linkage",
+        "Return driver: customer account age (new customer)",
+        "Return driver: fashion category (high return base rate) (yes)",
+        "Return driver: shipping distance from hub (1,237 km)"
+      ]
+    },
+    {
+      "order_id": "ORD_046",
+      "created_at": "2026-08-12 18:46:11+00:00",
+      "order_value": 6925.2,
+      "payment_method": "netbanking",
+      "city_state": "Kolkata, West Bengal",
+      "pincode": "700056",
+      "return_prob": 0.1268,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.13 below review threshold 0.28; no ring linkage",
+        "Return driver: fashion category (high return base rate) (yes)",
+        "Return driver: customer account age (new customer)",
+        "Return driver: long-distance shipment (> 500 km) (yes)"
+      ]
+    },
+    {
+      "order_id": "ORD_049",
+      "created_at": "2026-08-12 19:55:33+00:00",
+      "order_value": 1943.93,
+      "payment_method": "prepaid_upi",
+      "city_state": "Kolkata, West Bengal",
+      "pincode": "700048",
+      "return_prob": 0.1228,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.12 below review threshold 0.28; no ring linkage",
+        "Return driver: customer account age (new customer)",
+        "Return driver: shipping distance from hub (1,561 km)",
+        "Return driver: fashion category (high return base rate) (yes)"
+      ]
+    },
+    {
+      "order_id": "ORD_051",
+      "created_at": "2026-08-12 20:18:00+00:00",
+      "order_value": 790.66,
+      "payment_method": "prepaid_upi",
+      "city_state": "Patna, Bihar",
+      "pincode": "800049",
+      "return_prob": 0.157,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.16 below review threshold 0.28; no ring linkage",
+        "Return driver: order value (Rs 791)",
+        "Return driver: customer account age (new customer)",
+        "Return driver: high value order (> Rs 3,000) (no)"
+      ]
+    },
+    {
+      "order_id": "ORD_052",
+      "created_at": "2026-08-12 22:55:30+00:00",
+      "order_value": 818.49,
+      "payment_method": "COD",
+      "city_state": "Bengaluru, Karnataka",
+      "pincode": "560062",
+      "return_prob": 0.4317,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "review",
+      "label_return": 1,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.43 >= review threshold 0.28",
+        "Return driver: order value (Rs 818)",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: customer account age (new customer)"
+      ]
+    },
+    {
+      "order_id": "ORD_063",
+      "created_at": "2026-08-13 15:24:53+00:00",
+      "order_value": 1347.53,
+      "payment_method": "prepaid_upi",
+      "city_state": "Mumbai, Maharashtra",
+      "pincode": "400004",
+      "return_prob": 0.1218,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.12 below review threshold 0.28; no ring linkage",
+        "Return driver: shipping distance from hub (845 km)",
+        "Return driver: customer account age (new customer)",
+        "Return driver: high value order (> Rs 3,000) (no)"
+      ]
+    },
+    {
+      "order_id": "ORD_064",
+      "created_at": "2026-08-13 16:43:18+00:00",
+      "order_value": 2255.09,
+      "payment_method": "COD",
+      "city_state": "Patna, Bihar",
+      "pincode": "800070",
+      "return_prob": 0.1772,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.18 below review threshold 0.28; no ring linkage",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: customer account age (new customer)",
+        "Return driver: order value (Rs 2,255)"
+      ]
+    },
+    {
+      "order_id": "ORD_067",
+      "created_at": "2026-08-13 21:25:28+00:00",
+      "order_value": 1028.69,
+      "payment_method": "COD",
+      "city_state": "Ahmedabad, Gujarat",
+      "pincode": "380070",
+      "return_prob": 0.3681,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "review",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.37 >= review threshold 0.28",
+        "Return driver: order value (Rs 1,029)",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: shipping distance from hub (1,237 km)"
+      ]
+    },
+    {
+      "order_id": "ORD_071",
+      "created_at": "2026-08-13 23:52:22+00:00",
+      "order_value": 6056.46,
+      "payment_method": "COD",
+      "city_state": "Ahmedabad, Gujarat",
+      "pincode": "380078",
+      "return_prob": 0.1959,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.20 below review threshold 0.28; no ring linkage",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: item quantity (3)",
+        "Return driver: customer account age (new customer)"
+      ]
+    },
+    {
+      "order_id": "ORD_076",
+      "created_at": "2026-08-14 07:14:24+00:00",
+      "order_value": 2241.86,
+      "payment_method": "COD",
+      "city_state": "Mumbai, Maharashtra",
+      "pincode": "400041",
+      "return_prob": 0.4025,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "review",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.40 >= review threshold 0.28",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: shipping distance from hub (845 km)",
+        "Return driver: fashion category (high return base rate) (yes)"
+      ]
+    },
+    {
+      "order_id": "ORD_GOOD_042",
+      "created_at": "2026-08-14 10:14:00+00:00",
+      "order_value": 4249.0,
+      "payment_method": "COD",
+      "city_state": "Jaipur, Rajasthan",
+      "pincode": "302042",
+      "return_prob": 0.3104,
+      "is_ring": true,
+      "ring_id": "RING_01",
+      "ring_score": 0.7749,
+      "decision": "block",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Abuse-ring score 0.77 >= block threshold 0.70",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: fashion category (high return base rate) (yes)",
+        "Return driver: customer account age (new customer)",
+        "Ring: 9 orders linked into one cluster within 18.8h",
+        "Ring: 9 orders share a fuzzy-matched address",
+        "Ring: 8 orders share a device fingerprint"
+      ]
+    },
+    {
+      "order_id": "ORD_084",
+      "created_at": "2026-08-14 11:18:29+00:00",
+      "order_value": 2573.8,
+      "payment_method": "prepaid_upi",
+      "city_state": "Indore, Madhya Pradesh",
+      "pincode": "452073",
+      "return_prob": 0.1897,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.19 below review threshold 0.28; no ring linkage",
+        "Return driver: shipping distance from hub (1,100 km)",
+        "Return driver: fashion category (high return base rate) (yes)",
+        "Return driver: customer account age (new customer)"
+      ]
+    },
+    {
+      "order_id": "ORD_085",
+      "created_at": "2026-08-14 11:42:33+00:00",
+      "order_value": 1242.22,
+      "payment_method": "prepaid_card",
+      "city_state": "Patna, Bihar",
+      "pincode": "800040",
+      "return_prob": 0.1291,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.13 below review threshold 0.28; no ring linkage",
+        "Return driver: customer account age (new customer)",
+        "Return driver: high value order (> Rs 3,000) (no)"
+      ]
+    },
+    {
+      "order_id": "ORD_087",
+      "created_at": "2026-08-14 12:27:57+00:00",
+      "order_value": 4997.37,
+      "payment_method": "COD",
+      "city_state": "Kolkata, West Bengal",
+      "pincode": "700051",
+      "return_prob": 0.1882,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.19 below review threshold 0.28; no ring linkage",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: customer account age (new customer)",
+        "Return driver: order value (Rs 4,997)"
+      ]
+    },
+    {
+      "order_id": "ORD_095",
+      "created_at": "2026-08-14 14:41:00+00:00",
+      "order_value": 3586.82,
+      "payment_method": "COD",
+      "city_state": "Jaipur, Rajasthan",
+      "pincode": "302042",
+      "return_prob": 0.1766,
+      "is_ring": true,
+      "ring_id": "RING_01",
+      "ring_score": 0.7749,
+      "decision": "block",
+      "label_return": 1,
+      "label_abuse_ring": 1,
+      "label_chargeback": 0,
+      "reasons": [
+        "Abuse-ring score 0.77 >= block threshold 0.70",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: fashion category (high return base rate) (yes)",
+        "Return driver: customer account age (new customer)",
+        "Ring: 9 orders linked into one cluster within 18.8h",
+        "Ring: 9 orders share a fuzzy-matched address",
+        "Ring: 8 orders share a device fingerprint"
+      ]
+    },
+    {
+      "order_id": "ORD_096",
+      "created_at": "2026-08-14 14:58:00+00:00",
+      "order_value": 5257.8,
+      "payment_method": "COD",
+      "city_state": "Jaipur, Rajasthan",
+      "pincode": "302042",
+      "return_prob": 0.4055,
+      "is_ring": true,
+      "ring_id": "RING_01",
+      "ring_score": 0.7749,
+      "decision": "block",
+      "label_return": 0,
+      "label_abuse_ring": 1,
+      "label_chargeback": 0,
+      "reasons": [
+        "Abuse-ring score 0.77 >= block threshold 0.70",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: address matches other recent orders (fuzzy) (3)",
+        "Return driver: burst of orders to the same pincode in 24h (2)",
+        "Ring: 9 orders linked into one cluster within 18.8h",
+        "Ring: 9 orders share a fuzzy-matched address",
+        "Ring: 8 orders share a device fingerprint"
+      ]
+    },
+    {
+      "order_id": "ORD_097",
+      "created_at": "2026-08-14 15:02:00+00:00",
+      "order_value": 6981.76,
+      "payment_method": "COD",
+      "city_state": "Jaipur, Rajasthan",
+      "pincode": "302042",
+      "return_prob": 0.5551,
+      "is_ring": true,
+      "ring_id": "RING_01",
+      "ring_score": 0.7749,
+      "decision": "block",
+      "label_return": 1,
+      "label_abuse_ring": 1,
+      "label_chargeback": 0,
+      "reasons": [
+        "Abuse-ring score 0.77 >= block threshold 0.70",
+        "Return driver: address matches other recent orders (fuzzy) (4)",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: item quantity (4)",
+        "Ring: 9 orders linked into one cluster within 18.8h",
+        "Ring: 9 orders share a fuzzy-matched address",
+        "Ring: 8 orders share a device fingerprint"
+      ]
+    },
+    {
+      "order_id": "ORD_098",
+      "created_at": "2026-08-14 15:11:00+00:00",
+      "order_value": 4646.91,
+      "payment_method": "COD",
+      "city_state": "Jaipur, Rajasthan",
+      "pincode": "302042",
+      "return_prob": 0.575,
+      "is_ring": true,
+      "ring_id": "RING_01",
+      "ring_score": 0.7749,
+      "decision": "block",
+      "label_return": 1,
+      "label_abuse_ring": 1,
+      "label_chargeback": 0,
+      "reasons": [
+        "Abuse-ring score 0.77 >= block threshold 0.70",
+        "Return driver: address matches other recent orders (fuzzy) (5)",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: burst of orders to the same pincode in 24h (4)",
+        "Ring: 9 orders linked into one cluster within 18.8h",
+        "Ring: 9 orders share a fuzzy-matched address",
+        "Ring: 8 orders share a device fingerprint"
+      ]
+    },
+    {
+      "order_id": "ORD_099",
+      "created_at": "2026-08-14 15:22:00+00:00",
+      "order_value": 5773.64,
+      "payment_method": "COD",
+      "city_state": "Jaipur, Rajasthan",
+      "pincode": "302042",
+      "return_prob": 0.4105,
+      "is_ring": true,
+      "ring_id": "RING_01",
+      "ring_score": 0.7749,
+      "decision": "block",
+      "label_return": 0,
+      "label_abuse_ring": 1,
+      "label_chargeback": 0,
+      "reasons": [
+        "Abuse-ring score 0.77 >= block threshold 0.70",
+        "Return driver: address matches other recent orders (fuzzy) (6)",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: burst of orders to the same pincode in 24h (5)",
+        "Ring: 9 orders linked into one cluster within 18.8h",
+        "Ring: 9 orders share a fuzzy-matched address",
+        "Ring: 8 orders share a device fingerprint"
+      ]
+    },
+    {
+      "order_id": "ORD_101",
+      "created_at": "2026-08-14 15:25:00+00:00",
+      "order_value": 2278.82,
+      "payment_method": "COD",
+      "city_state": "Jaipur, Rajasthan",
+      "pincode": "302042",
+      "return_prob": 0.518,
+      "is_ring": true,
+      "ring_id": "RING_01",
+      "ring_score": 0.7749,
+      "decision": "block",
+      "label_return": 1,
+      "label_abuse_ring": 1,
+      "label_chargeback": 0,
+      "reasons": [
+        "Abuse-ring score 0.77 >= block threshold 0.70",
+        "Return driver: address matches other recent orders (fuzzy) (7)",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: burst of orders to the same pincode in 24h (6)",
+        "Ring: 9 orders linked into one cluster within 18.8h",
+        "Ring: 9 orders share a fuzzy-matched address",
+        "Ring: 8 orders share a device fingerprint"
+      ]
+    },
+    {
+      "order_id": "ORD_102",
+      "created_at": "2026-08-14 15:26:00+00:00",
+      "order_value": 2844.28,
+      "payment_method": "COD",
+      "city_state": "Jaipur, Rajasthan",
+      "pincode": "302042",
+      "return_prob": 0.4713,
+      "is_ring": true,
+      "ring_id": "RING_01",
+      "ring_score": 0.7749,
+      "decision": "block",
+      "label_return": 0,
+      "label_abuse_ring": 1,
+      "label_chargeback": 0,
+      "reasons": [
+        "Abuse-ring score 0.77 >= block threshold 0.70",
+        "Return driver: address matches other recent orders (fuzzy) (8)",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: burst of orders to the same pincode in 24h (7)",
+        "Ring: 9 orders linked into one cluster within 18.8h",
+        "Ring: 9 orders share a fuzzy-matched address",
+        "Ring: 8 orders share a device fingerprint"
+      ]
+    },
+    {
+      "order_id": "ORD_104",
+      "created_at": "2026-08-14 16:07:15+00:00",
+      "order_value": 1026.63,
+      "payment_method": "COD",
+      "city_state": "Kochi, Kerala",
+      "pincode": "682092",
+      "return_prob": 0.347,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "review",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.35 >= review threshold 0.28",
+        "Return driver: order value (Rs 1,027)",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: shipping distance from hub (368 km)"
+      ]
+    },
+    {
+      "order_id": "ORD_106",
+      "created_at": "2026-08-14 16:38:38+00:00",
+      "order_value": 2735.44,
+      "payment_method": "COD",
+      "city_state": "Indore, Madhya Pradesh",
+      "pincode": "452012",
+      "return_prob": 0.1974,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 1,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.20 below review threshold 0.28; no ring linkage",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: shipping distance from hub (1,100 km)",
+        "Return driver: customer account age (new customer)"
+      ]
+    },
+    {
+      "order_id": "ORD_110",
+      "created_at": "2026-08-14 17:40:13+00:00",
+      "order_value": 9990.9,
+      "payment_method": "prepaid_upi",
+      "city_state": "Mumbai, Maharashtra",
+      "pincode": "400023",
+      "return_prob": 0.1285,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.13 below review threshold 0.28; no ring linkage",
+        "Return driver: shipping distance from hub (845 km)",
+        "Return driver: fashion category (high return base rate) (yes)",
+        "Return driver: customer account age (new customer)"
+      ]
+    },
+    {
+      "order_id": "ORD_114",
+      "created_at": "2026-08-14 18:28:12+00:00",
+      "order_value": 5234.58,
+      "payment_method": "COD",
+      "city_state": "Patna, Bihar",
+      "pincode": "800008",
+      "return_prob": 0.1939,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.19 below review threshold 0.28; no ring linkage",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: order value (Rs 5,235)",
+        "Return driver: fashion category (high return base rate) (yes)"
+      ]
+    },
+    {
+      "order_id": "ORD_116",
+      "created_at": "2026-08-14 19:12:44+00:00",
+      "order_value": 3771.18,
+      "payment_method": "COD",
+      "city_state": "Bengaluru, Karnataka",
+      "pincode": "560096",
+      "return_prob": 0.1269,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.13 below review threshold 0.28; no ring linkage",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: customer account age (new customer)",
+        "Return driver: long-distance shipment (> 500 km) (no)"
+      ]
+    },
+    {
+      "order_id": "ORD_117",
+      "created_at": "2026-08-14 19:13:19+00:00",
+      "order_value": 606.94,
+      "payment_method": "COD",
+      "city_state": "Mumbai, Maharashtra",
+      "pincode": "400016",
+      "return_prob": 0.3083,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "review",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.31 >= review threshold 0.28",
+        "Return driver: order value (Rs 607)",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: shipping distance from hub (845 km)"
+      ]
+    },
+    {
+      "order_id": "ORD_123",
+      "created_at": "2026-08-14 19:56:46+00:00",
+      "order_value": 3135.47,
+      "payment_method": "prepaid_card",
+      "city_state": "Bengaluru, Karnataka",
+      "pincode": "560022",
+      "return_prob": 0.1195,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.12 below review threshold 0.28; no ring linkage",
+        "Return driver: fashion category (high return base rate) (yes)",
+        "Return driver: customer account age (new customer)",
+        "Return driver: long-distance shipment (> 500 km) (no)"
+      ]
+    },
+    {
+      "order_id": "ORD_127",
+      "created_at": "2026-08-14 21:52:04+00:00",
+      "order_value": 2021.21,
+      "payment_method": "COD",
+      "city_state": "Delhi, Delhi",
+      "pincode": "110094",
+      "return_prob": 0.1914,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.19 below review threshold 0.28; no ring linkage",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: customer account age (new customer)",
+        "Return driver: high value order (> Rs 3,000) (no)"
+      ]
+    },
+    {
+      "order_id": "ORD_130",
+      "created_at": "2026-08-14 22:33:42+00:00",
+      "order_value": 3009.74,
+      "payment_method": "COD",
+      "city_state": "Patna, Bihar",
+      "pincode": "800061",
+      "return_prob": 0.2261,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.23 below review threshold 0.28; no ring linkage",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: item quantity (3)",
+        "Return driver: fashion category (high return base rate) (yes)"
+      ]
+    },
+    {
+      "order_id": "ORD_134",
+      "created_at": "2026-08-15 05:00:00+00:00",
+      "order_value": 5943.12,
+      "payment_method": "COD",
+      "city_state": "Jaipur, Rajasthan",
+      "pincode": "302042",
+      "return_prob": 0.543,
+      "is_ring": true,
+      "ring_id": "RING_01",
+      "ring_score": 0.7749,
+      "decision": "block",
+      "label_return": 0,
+      "label_abuse_ring": 1,
+      "label_chargeback": 0,
+      "reasons": [
+        "Abuse-ring score 0.77 >= block threshold 0.70",
+        "Return driver: address matches other recent orders (fuzzy) (9)",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: burst of orders to the same pincode in 24h (8)",
+        "Ring: 9 orders linked into one cluster within 18.8h",
+        "Ring: 9 orders share a fuzzy-matched address",
+        "Ring: 8 orders share a device fingerprint"
+      ]
+    },
+    {
+      "order_id": "ORD_181",
+      "created_at": "2026-08-17 10:32:29+00:00",
+      "order_value": 3754.83,
+      "payment_method": "netbanking",
+      "city_state": "Chennai, Tamil Nadu",
+      "pincode": "600081",
+      "return_prob": 0.1258,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.13 below review threshold 0.28; no ring linkage",
+        "Return driver: customer account age (new customer)",
+        "Return driver: long-distance shipment (> 500 km) (no)"
+      ]
+    },
+    {
+      "order_id": "ORD_191",
+      "created_at": "2026-08-17 14:02:17+00:00",
+      "order_value": 4140.91,
+      "payment_method": "COD",
+      "city_state": "Bengaluru, Karnataka",
+      "pincode": "560024",
+      "return_prob": 0.1536,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.15 below review threshold 0.28; no ring linkage",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: customer account age (new customer)"
+      ]
+    },
+    {
+      "order_id": "ORD_192",
+      "created_at": "2026-08-17 14:37:05+00:00",
+      "order_value": 2267.55,
+      "payment_method": "COD",
+      "city_state": "Chennai, Tamil Nadu",
+      "pincode": "600030",
+      "return_prob": 0.2925,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "review",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.29 >= review threshold 0.28",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: order value (Rs 2,268)",
+        "Return driver: fashion category (high return base rate) (yes)"
+      ]
+    },
+    {
+      "order_id": "ORD_200",
+      "created_at": "2026-08-17 19:46:31+00:00",
+      "order_value": 2488.28,
+      "payment_method": "prepaid_upi",
+      "city_state": "Chennai, Tamil Nadu",
+      "pincode": "600088",
+      "return_prob": 0.1248,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.12 below review threshold 0.28; no ring linkage",
+        "Return driver: order value (Rs 2,488)",
+        "Return driver: customer account age (new customer)",
+        "Return driver: high value order (> Rs 3,000) (no)"
+      ]
+    },
+    {
+      "order_id": "ORD_205",
+      "created_at": "2026-08-17 23:11:45+00:00",
+      "order_value": 1771.26,
+      "payment_method": "COD",
+      "city_state": "Kochi, Kerala",
+      "pincode": "682010",
+      "return_prob": 0.1857,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.19 below review threshold 0.28; no ring linkage",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: shipping distance from hub (368 km)",
+        "Return driver: customer account age (new customer)"
+      ]
+    },
+    {
+      "order_id": "ORD_206",
+      "created_at": "2026-08-18 01:18:54+00:00",
+      "order_value": 4834.3,
+      "payment_method": "COD",
+      "city_state": "Patna, Bihar",
+      "pincode": "800065",
+      "return_prob": 0.243,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.24 below review threshold 0.28; no ring linkage",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: order value (Rs 4,834)",
+        "Return driver: customer account age (new customer)"
+      ]
+    },
+    {
+      "order_id": "ORD_235",
+      "created_at": "2026-08-18 17:14:05+00:00",
+      "order_value": 2385.99,
+      "payment_method": "COD",
+      "city_state": "Delhi, Delhi",
+      "pincode": "110074",
+      "return_prob": 0.2186,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.22 below review threshold 0.28; no ring linkage",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: order value (Rs 2,386)",
+        "Return driver: fashion category (high return base rate) (yes)"
+      ]
+    },
+    {
+      "order_id": "ORD_244",
+      "created_at": "2026-08-19 01:36:11+00:00",
+      "order_value": 4482.36,
+      "payment_method": "prepaid_upi",
+      "city_state": "Indore, Madhya Pradesh",
+      "pincode": "452099",
+      "return_prob": 0.1437,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 1,
+      "reasons": [
+        "Return probability 0.14 below review threshold 0.28; no ring linkage",
+        "Return driver: shipping distance from hub (1,100 km)",
+        "Return driver: customer account age (new customer)",
+        "Return driver: long-distance shipment (> 500 km) (yes)"
+      ]
+    },
+    {
+      "order_id": "ORD_250",
+      "created_at": "2026-08-19 10:00:33+00:00",
+      "order_value": 4378.0,
+      "payment_method": "COD",
+      "city_state": "Mumbai, Maharashtra",
+      "pincode": "400011",
+      "return_prob": 0.4318,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "review",
+      "label_return": 1,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.43 >= review threshold 0.28",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: fashion category (high return base rate) (yes)",
+        "Return driver: customer account age (new customer)"
+      ]
+    },
+    {
+      "order_id": "ORD_261",
+      "created_at": "2026-08-19 19:18:46+00:00",
+      "order_value": 1175.26,
+      "payment_method": "COD",
+      "city_state": "Guwahati, Assam",
+      "pincode": "781055",
+      "return_prob": 0.1435,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 1,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.14 below review threshold 0.28; no ring linkage",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: fashion category (high return base rate) (yes)",
+        "Return driver: customer account age (new customer)"
+      ]
+    },
+    {
+      "order_id": "ORD_265",
+      "created_at": "2026-08-19 20:34:29+00:00",
+      "order_value": 1969.31,
+      "payment_method": "prepaid_card",
+      "city_state": "Pune, Maharashtra",
+      "pincode": "411085",
+      "return_prob": 0.1249,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.12 below review threshold 0.28; no ring linkage",
+        "Return driver: shipping distance from hub (735 km)",
+        "Return driver: customer account age (new customer)",
+        "Return driver: fashion category (high return base rate) (yes)"
+      ]
+    },
+    {
+      "order_id": "ORD_266",
+      "created_at": "2026-08-19 20:58:11+00:00",
+      "order_value": 5715.84,
+      "payment_method": "COD",
+      "city_state": "Jaipur, Rajasthan",
+      "pincode": "302032",
+      "return_prob": 0.1547,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 1,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.15 below review threshold 0.28; no ring linkage",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: item quantity (3)",
+        "Return driver: customer account age (new customer)"
+      ]
+    },
+    {
+      "order_id": "ORD_273",
+      "created_at": "2026-08-20 09:01:30+00:00",
+      "order_value": 1993.59,
+      "payment_method": "prepaid_upi",
+      "city_state": "Guwahati, Assam",
+      "pincode": "781041",
+      "return_prob": 0.131,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.13 below review threshold 0.28; no ring linkage",
+        "Return driver: customer account age (new customer)",
+        "Return driver: high value order (> Rs 3,000) (no)"
+      ]
+    },
+    {
+      "order_id": "ORD_275",
+      "created_at": "2026-08-20 10:07:44+00:00",
+      "order_value": 4172.5,
+      "payment_method": "prepaid_upi",
+      "city_state": "Lucknow, Uttar Pradesh",
+      "pincode": "226034",
+      "return_prob": 0.1559,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.16 below review threshold 0.28; no ring linkage",
+        "Return driver: fashion category (high return base rate) (yes)",
+        "Return driver: customer account age (new customer)",
+        "Return driver: long-distance shipment (> 500 km) (yes)"
+      ]
+    },
+    {
+      "order_id": "ORD_276",
+      "created_at": "2026-08-20 10:28:59+00:00",
+      "order_value": 3416.66,
+      "payment_method": "prepaid_card",
+      "city_state": "Lucknow, Uttar Pradesh",
+      "pincode": "226045",
+      "return_prob": 0.1405,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.14 below review threshold 0.28; no ring linkage",
+        "Return driver: fashion category (high return base rate) (yes)",
+        "Return driver: customer account age (new customer)"
+      ]
+    },
+    {
+      "order_id": "ORD_277",
+      "created_at": "2026-08-20 10:32:25+00:00",
+      "order_value": 3089.98,
+      "payment_method": "COD",
+      "city_state": "Indore, Madhya Pradesh",
+      "pincode": "452076",
+      "return_prob": 0.2598,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 1,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.26 below review threshold 0.28; no ring linkage",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: shipping distance from hub (1,100 km)",
+        "Return driver: fashion category (high return base rate) (yes)"
+      ]
+    },
+    {
+      "order_id": "ORD_279",
+      "created_at": "2026-08-20 10:59:41+00:00",
+      "order_value": 1126.54,
+      "payment_method": "prepaid_card",
+      "city_state": "Jaipur, Rajasthan",
+      "pincode": "302075",
+      "return_prob": 0.1433,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.14 below review threshold 0.28; no ring linkage",
+        "Return driver: order value (Rs 1,127)",
+        "Return driver: address matches other recent orders (fuzzy) (3)",
+        "Return driver: high value order (> Rs 3,000) (no)"
+      ]
+    },
+    {
+      "order_id": "ORD_286",
+      "created_at": "2026-08-20 12:10:58+00:00",
+      "order_value": 13297.56,
+      "payment_method": "COD",
+      "city_state": "Indore, Madhya Pradesh",
+      "pincode": "452081",
+      "return_prob": 0.3728,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "review",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.37 >= review threshold 0.28",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: item quantity (3)",
+        "Return driver: shipping distance from hub (1,100 km)"
+      ]
+    },
+    {
+      "order_id": "ORD_289",
+      "created_at": "2026-08-20 13:00:42+00:00",
+      "order_value": 1502.58,
+      "payment_method": "prepaid_card",
+      "city_state": "Lucknow, Uttar Pradesh",
+      "pincode": "226082",
+      "return_prob": 0.1171,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.12 below review threshold 0.28; no ring linkage",
+        "Return driver: customer account age (new customer)",
+        "Return driver: high value order (> Rs 3,000) (no)"
+      ]
+    },
+    {
+      "order_id": "ORD_298",
+      "created_at": "2026-08-20 16:57:32+00:00",
+      "order_value": 3542.1,
+      "payment_method": "prepaid_upi",
+      "city_state": "Jaipur, Rajasthan",
+      "pincode": "302006",
+      "return_prob": 0.119,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 1,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.12 below review threshold 0.28; no ring linkage",
+        "Return driver: customer account age (new customer)",
+        "Return driver: fashion category (high return base rate) (yes)"
+      ]
+    },
+    {
+      "order_id": "ORD_311",
+      "created_at": "2026-08-20 19:36:32+00:00",
+      "order_value": 1736.94,
+      "payment_method": "COD",
+      "city_state": "Patna, Bihar",
+      "pincode": "800034",
+      "return_prob": 0.1217,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.12 below review threshold 0.28; no ring linkage",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: customer account age (new customer)",
+        "Return driver: high value order (> Rs 3,000) (no)"
+      ]
+    },
+    {
+      "order_id": "ORD_312",
+      "created_at": "2026-08-20 20:05:36+00:00",
+      "order_value": 3404.54,
+      "payment_method": "COD",
+      "city_state": "Jaipur, Rajasthan",
+      "pincode": "302003",
+      "return_prob": 0.1327,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.13 below review threshold 0.28; no ring linkage",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: customer account age (new customer)"
+      ]
+    },
+    {
+      "order_id": "ORD_314",
+      "created_at": "2026-08-20 20:36:06+00:00",
+      "order_value": 4975.64,
+      "payment_method": "COD",
+      "city_state": "Delhi, Delhi",
+      "pincode": "110059",
+      "return_prob": 0.1774,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.18 below review threshold 0.28; no ring linkage",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: order value (Rs 4,976)",
+        "Return driver: fashion category (high return base rate) (yes)"
+      ]
+    },
+    {
+      "order_id": "ORD_323",
+      "created_at": "2026-08-20 23:14:08+00:00",
+      "order_value": 2653.26,
+      "payment_method": "prepaid_card",
+      "city_state": "Guwahati, Assam",
+      "pincode": "781009",
+      "return_prob": 0.129,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.13 below review threshold 0.28; no ring linkage",
+        "Return driver: fashion category (high return base rate) (yes)",
+        "Return driver: order value (Rs 2,653)",
+        "Return driver: high value order (> Rs 3,000) (no)"
+      ]
+    },
+    {
+      "order_id": "ORD_325",
+      "created_at": "2026-08-20 23:52:04+00:00",
+      "order_value": 445.06,
+      "payment_method": "prepaid_card",
+      "city_state": "Indore, Madhya Pradesh",
+      "pincode": "452018",
+      "return_prob": 0.2616,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.26 below review threshold 0.28; no ring linkage",
+        "Return driver: order value (Rs 445)",
+        "Return driver: shipping distance from hub (1,100 km)",
+        "Return driver: customer account age (new customer)"
+      ]
+    },
+    {
+      "order_id": "ORD_327",
+      "created_at": "2026-08-21 01:59:31+00:00",
+      "order_value": 11121.21,
+      "payment_method": "prepaid_upi",
+      "city_state": "Mumbai, Maharashtra",
+      "pincode": "400012",
+      "return_prob": 0.1626,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 1,
+      "reasons": [
+        "Return probability 0.16 below review threshold 0.28; no ring linkage",
+        "Return driver: item quantity (3)",
+        "Return driver: shipping distance from hub (845 km)",
+        "Return driver: customer account age (new customer)"
+      ]
+    },
+    {
+      "order_id": "ORD_345",
+      "created_at": "2026-08-21 20:25:49+00:00",
+      "order_value": 1545.64,
+      "payment_method": "prepaid_upi",
+      "city_state": "Delhi, Delhi",
+      "pincode": "110003",
+      "return_prob": 0.1158,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.12 below review threshold 0.28; no ring linkage",
+        "Return driver: customer account age (new customer)",
+        "Return driver: high value order (> Rs 3,000) (no)"
+      ]
+    },
+    {
+      "order_id": "ORD_347",
+      "created_at": "2026-08-21 20:53:00+00:00",
+      "order_value": 3101.45,
+      "payment_method": "COD",
+      "city_state": "Pune, Maharashtra",
+      "pincode": "411021",
+      "return_prob": 0.1327,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.13 below review threshold 0.28; no ring linkage",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: customer account age (new customer)",
+        "Return driver: shipping distance from hub (735 km)"
+      ]
+    },
+    {
+      "order_id": "ORD_350",
+      "created_at": "2026-08-21 21:38:42+00:00",
+      "order_value": 2334.86,
+      "payment_method": "netbanking",
+      "city_state": "Hyderabad, Telangana",
+      "pincode": "500047",
+      "return_prob": 0.1556,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 1,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.16 below review threshold 0.28; no ring linkage",
+        "Return driver: order value (Rs 2,335)",
+        "Return driver: shipping distance from hub (501 km)",
+        "Return driver: customer account age (new customer)"
+      ]
+    },
+    {
+      "order_id": "ORD_352",
+      "created_at": "2026-08-21 22:33:22+00:00",
+      "order_value": 615.38,
+      "payment_method": "COD",
+      "city_state": "Pune, Maharashtra",
+      "pincode": "411092",
+      "return_prob": 0.4318,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "review",
+      "label_return": 1,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.43 >= review threshold 0.28",
+        "Return driver: order value (Rs 615)",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: shipping distance from hub (735 km)"
+      ]
+    },
+    {
+      "order_id": "ORD_355",
+      "created_at": "2026-08-22 04:25:52+00:00",
+      "order_value": 6177.56,
+      "payment_method": "COD",
+      "city_state": "Lucknow, Uttar Pradesh",
+      "pincode": "226037",
+      "return_prob": 0.2978,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "review",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.30 >= review threshold 0.28",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: fashion category (high return base rate) (yes)",
+        "Return driver: customer account age (new customer)"
+      ]
+    },
+    {
+      "order_id": "ORD_359",
+      "created_at": "2026-08-22 13:02:44+00:00",
+      "order_value": 948.95,
+      "payment_method": "prepaid_upi",
+      "city_state": "Ahmedabad, Gujarat",
+      "pincode": "380086",
+      "return_prob": 0.1912,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.19 below review threshold 0.28; no ring linkage",
+        "Return driver: order value (Rs 949)",
+        "Return driver: shipping distance from hub (1,237 km)",
+        "Return driver: fashion category (high return base rate) (yes)"
+      ]
+    },
+    {
+      "order_id": "ORD_360",
+      "created_at": "2026-08-22 13:05:52+00:00",
+      "order_value": 950.43,
+      "payment_method": "COD",
+      "city_state": "Bengaluru, Karnataka",
+      "pincode": "560036",
+      "return_prob": 0.3866,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "review",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.39 >= review threshold 0.28",
+        "Return driver: order value (Rs 950)",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: fashion category (high return base rate) (yes)"
+      ]
+    },
+    {
+      "order_id": "ORD_367",
+      "created_at": "2026-08-22 20:54:19+00:00",
+      "order_value": 2520.96,
+      "payment_method": "COD",
+      "city_state": "Delhi, Delhi",
+      "pincode": "110037",
+      "return_prob": 0.203,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.20 below review threshold 0.28; no ring linkage",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: order value (Rs 2,521)",
+        "Return driver: customer account age (new customer)"
+      ]
+    },
+    {
+      "order_id": "ORD_370",
+      "created_at": "2026-08-22 22:16:24+00:00",
+      "order_value": 2157.22,
+      "payment_method": "COD",
+      "city_state": "Indore, Madhya Pradesh",
+      "pincode": "452075",
+      "return_prob": 0.2945,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "review",
+      "label_return": 1,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.29 >= review threshold 0.28",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: shipping distance from hub (1,100 km)",
+        "Return driver: order value (Rs 2,157)"
+      ]
+    },
+    {
+      "order_id": "ORD_371",
+      "created_at": "2026-08-22 22:51:53+00:00",
+      "order_value": 2390.57,
+      "payment_method": "COD",
+      "city_state": "Jaipur, Rajasthan",
+      "pincode": "302098",
+      "return_prob": 0.3545,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "review",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.35 >= review threshold 0.28",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: order value (Rs 2,391)",
+        "Return driver: customer account age (new customer)"
+      ]
+    },
+    {
+      "order_id": "ORD_383",
+      "created_at": "2026-08-23 11:35:35+00:00",
+      "order_value": 2768.19,
+      "payment_method": "COD",
+      "city_state": "Patna, Bihar",
+      "pincode": "800039",
+      "return_prob": 0.2947,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "review",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.29 >= review threshold 0.28",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: customer account age (new customer)",
+        "Return driver: high value order (> Rs 3,000) (no)"
+      ]
+    },
+    {
+      "order_id": "ORD_385",
+      "created_at": "2026-08-23 13:31:19+00:00",
+      "order_value": 1518.68,
+      "payment_method": "prepaid_upi",
+      "city_state": "Bengaluru, Karnataka",
+      "pincode": "560041",
+      "return_prob": 0.1199,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 1,
+      "reasons": [
+        "Return probability 0.12 below review threshold 0.28; no ring linkage",
+        "Return driver: customer account age (new customer)",
+        "Return driver: high value order (> Rs 3,000) (no)",
+        "Return driver: long-distance shipment (> 500 km) (no)"
+      ]
+    },
+    {
+      "order_id": "ORD_397",
+      "created_at": "2026-08-23 21:48:53+00:00",
+      "order_value": 3390.89,
+      "payment_method": "prepaid_upi",
+      "city_state": "Indore, Madhya Pradesh",
+      "pincode": "452059",
+      "return_prob": 0.1231,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 1,
+      "label_abuse_ring": 0,
+      "label_chargeback": 1,
+      "reasons": [
+        "Return probability 0.12 below review threshold 0.28; no ring linkage",
+        "Return driver: shipping distance from hub (1,100 km)",
+        "Return driver: customer account age (new customer)"
+      ]
+    },
+    {
+      "order_id": "ORD_399",
+      "created_at": "2026-08-23 22:42:24+00:00",
+      "order_value": 2994.2,
+      "payment_method": "COD",
+      "city_state": "Patna, Bihar",
+      "pincode": "800053",
+      "return_prob": 0.2104,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.21 below review threshold 0.28; no ring linkage",
+        "Return driver: Cash on Delivery (yes)",
+        "Return driver: fashion category (high return base rate) (yes)",
+        "Return driver: customer account age (new customer)"
+      ]
+    },
+    {
+      "order_id": "ORD_400",
+      "created_at": "2026-08-23 23:09:45+00:00",
+      "order_value": 4439.91,
+      "payment_method": "prepaid_card",
+      "city_state": "Pune, Maharashtra",
+      "pincode": "411038",
+      "return_prob": 0.1336,
+      "is_ring": false,
+      "ring_id": null,
+      "ring_score": 0.0,
+      "decision": "allow",
+      "label_return": 0,
+      "label_abuse_ring": 0,
+      "label_chargeback": 0,
+      "reasons": [
+        "Return probability 0.13 below review threshold 0.28; no ring linkage",
+        "Return driver: shipping distance from hub (735 km)",
+        "Return driver: customer account age (new customer)",
+        "Return driver: long-distance shipment (> 500 km) (yes)"
+      ]
+    }
+  ]
+}
