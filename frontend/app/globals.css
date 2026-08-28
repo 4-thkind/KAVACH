@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+
+html, body { height: 100%; }
+
+body {
+  @apply bg-base text-ink antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04", "tnum";
+}
+
+/* Restrained scrollbars — this is a dense console, chrome should recede. */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { @apply rounded-full bg-line; }
+::-webkit-scrollbar-thumb:hover { @apply bg-line-soft; }
+
+/* Subtle vertical gradient on the page ground; no glassmorphism, no noise. */
+.page-ground {
+  background:
+    radial-gradient(1200px 480px at 78% -12%, rgba(61,123,255,0.09), transparent 62%),
+    radial-gradient(900px 420px at 8% 4%, rgba(61,123,255,0.05), transparent 58%);
+}
+
+/* Dense data table used across /batch, /audit and the ring member list. */
+.dt { @apply w-full border-collapse text-[12px]; }
+.dt thead th {
+  @apply sticky top-0 z-10 border-b border-line bg-surface px-3 py-2.5 text-left
+         text-[10px] font-semibold uppercase tracking-widest text-faint;
+}
+.dt tbody td { @apply border-b border-line-soft px-3 py-2.5 align-middle text-ink; }
+.dt tbody tr:hover { @apply bg-raised/55; }
+.dt tbody tr.is-selected { @apply bg-accent/10; }
+
+.num { @apply font-mono tabular-nums; }
+
+/* React Flow overrides so the ring graph matches the console, not the library. */
+.react-flow__attribution { display: none !important; }
+.react-flow__edge-path { stroke-width: 1.6; }
+.react-flow__handle { opacity: 0; }
+/* reactflow/dist/style.css is imported inside the page component and therefore wins
+   the cascade; these need !important to land. */
+.react-flow__controls {
+  box-shadow: none !important;
+  border: 1px solid #1C2542 !important;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.react-flow__controls-button {
+  background: #111830 !important;
+  border-bottom: 1px solid #1C2542 !important;
+  width: 24px !important;
+  height: 24px !important;
+}
+.react-flow__controls-button:hover { background: #1C2542 !important; }
+.react-flow__controls-button svg { fill: #E8EDF8 !important; }
