@@ -1,0 +1,21 @@
+# KAVACH backend + ML
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+python-multipart>=0.0.9
+python-dotenv>=1.0
+sqlalchemy>=2.0
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.5
+xgboost>=2.0
+networkx>=3.2
+rapidfuzz>=3.9
+matplotlib>=3.8
+fpdf2>=2.7
+
+# Optional: only needed when RAZORPAY_ENABLED=true (TEST keys only)
+# razorpay>=1.4
+
+# Optional: PostgreSQL instead of the default SQLite
+# psycopg[binary]>=3.1
