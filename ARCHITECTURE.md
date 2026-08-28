@@ -815,12 +815,26 @@ removes an entire dependency tree from a project that needs six components.
 
 Design constraints, held throughout:
 
-* dark navy foundations, one accent, and a severity ramp that is the **only** place
-  saturated colour appears — risk state must be readable across a room during a demo;
+* **a black-and-white duet.** Ink `#000000` is the only fill that carries emphasis —
+  every primary action, the footer, the polarity-flipped callout bands. Everything else
+  is canvas white and four greys. There is no brand accent colour;
+* **the pill is the one shape signature.** Every interactive element rounds to 999px;
+  every card to 16px; elevation is flat by default, with shadow reserved for the two
+  surfaces that genuinely overlay content (the drawer and the graph nodes);
+* **one deliberate exception to the monochrome:** decision state keeps a muted severity
+  hue, carried on a 6px dot rather than a filled badge, because an operator has to read
+  allow/review/hold/block at a glance. `block` gets the ink fill instead — a polarity
+  flip is the loudest thing the system can say, and blocking is the loudest thing it does.
+  The four ring-graph edge colours are the same concession: they encode *which*
+  identifier linked two orders, which is the entire point of that view;
+* **sentence-case headlines at display weight**, never letter-spaced, never all-caps;
 * every decision sits next to a `Why?` affordance and the exact contributing signals with
   their values (`phone reused · 4 prior orders`), never vague text;
 * technical depth lives in drawers and tooltips so the main tables stay dense and scannable;
-* no gradient hero sections, no glassmorphism, no decorative motion.
+* no gradients, no glassmorphism, no decorative motion.
+
+Type is Inter — 700 for display, 400/500 for body and buttons — loaded through
+`next/font` rather than named in a CSS stack and left to fall back.
 
 The ring graph deliberately **omits edge labels**. With a near-complete component, labelling
 36 edges turns the view into text soup; colour carries the signal type, thickness carries
