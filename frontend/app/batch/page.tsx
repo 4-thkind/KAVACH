@@ -123,7 +123,7 @@ export default function BatchPage() {
   }, [rows]);
 
   return (
-    <div className="pb-14">
+    <div>
       <PageHeader
         eyebrow="Detector"
         title="Batch scoring console"
@@ -137,7 +137,7 @@ export default function BatchPage() {
         right={<TestModeBadge />}
       />
 
-      <div className="space-y-4 px-7 pt-6">
+      <div className="shell space-y-6 py-12">
         {seeded.error ? <ErrorBox message={seeded.error} /> : null}
 
         {/* ------------------------------------------------------- controls ---- */}
@@ -146,17 +146,18 @@ export default function BatchPage() {
             title="Run a scoring batch"
             hint={`Current view: ${sourceLabel}`}
             right={
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-4">
                 {(["allow", "review", "hold_for_verification", "block"] as const).map((d) => (
-                  <span key={d} className="flex items-center gap-1.5 text-[11px] text-muted">
-                    <span className={cn("h-1.5 w-1.5 rounded-full", DECISION_META[d].dot)} />
-                    <span className="num">{counts[d]}</span>
+                  <span key={d} className="flex items-center gap-2 text-[14px] leading-5 text-muted">
+                    <span className={cn("h-1.5 w-1.5 rounded-pill",
+                      d === "block" ? "bg-ink" : DECISION_META[d].dot)} />
+                    <span className="num text-ink">{counts[d]}</span>
                   </span>
                 ))}
               </div>
             }
           />
-          <div className="flex flex-wrap items-center gap-2 px-5 py-3.5">
+          <div className="flex flex-wrap items-center gap-3 px-6 py-5">
             <Select value={dataset} onChange={(e) => setDataset(e.target.value)}>
               <option value="heldout">Held-out set (80 rows · never trained on)</option>
               <option value="train">Training set (320 rows)</option>
@@ -164,9 +165,9 @@ export default function BatchPage() {
               <option value="db">Everything currently in the database</option>
             </Select>
             <Button disabled={busy} onClick={() => runBatch(dataset)}>
-              <Play size={13} /> {busy ? "Scoring…" : "Score batch"}
+              <Play size={15} /> {busy ? "Scoring…" : "Score batch"}
             </Button>
-            <span className="mx-1 h-5 w-px bg-line" />
+            <span className="mx-1 h-6 w-px bg-line" />
             <input
               ref={fileRef}
               type="file"
@@ -175,16 +176,16 @@ export default function BatchPage() {
               onChange={(e) => { const f = e.target.files?.[0]; if (f) upload(f); e.target.value = ""; }}
             />
             <Button variant="outline" disabled={busy} onClick={() => fileRef.current?.click()}>
-              <Upload size={13} /> Upload CSV
+              <Upload size={15} /> Upload CSV
             </Button>
             <Button variant="outline" disabled={busy} onClick={bulkEvidence}>
-              <FileText size={13} /> Generate chargeback evidence
+              <FileText size={15} /> Generate chargeback evidence
             </Button>
             <a
               href={`${API}/audit/export`}
-              className="inline-flex h-8.5 items-center gap-1.5 rounded-lg border border-line bg-raised px-3.5 text-[12.5px] text-muted hover:text-ink"
+              className="inline-flex h-10 items-center gap-2 rounded-pill bg-soft px-4 text-[16px] font-medium leading-5 text-ink transition-colors hover:bg-line"
             >
-              <Download size={13} /> Audit JSONL
+              <Download size={15} /> Audit JSONL
             </a>
             {batch ? (
               <Button variant="ghost" onClick={() => { setBatch(null); setNote(null); }}>
@@ -194,46 +195,47 @@ export default function BatchPage() {
           </div>
           {note ? (
             <div className={cn(
-              "border-t px-5 py-2.5 text-[11.5px]",
-              note.ok ? "border-allow/25 bg-allow/[0.06] text-allow"
-                      : "border-block/25 bg-block/[0.06] text-block"
+              "flex items-start gap-3 border-t border-line px-6 py-4 text-[14px] leading-5",
+              note.ok ? "bg-soft text-ink" : "bg-ink text-white"
             )}>
+              <span className={cn("mt-1.5 h-1.5 w-1.5 shrink-0 rounded-pill",
+                note.ok ? "bg-allow" : "bg-white")} />
               {note.text}
             </div>
           ) : null}
-          <p className="border-t border-line-soft px-5 py-2.5 text-[10.5px] leading-relaxed text-faint">
-            CSV needs at minimum <code className="font-mono text-muted">order_id, order_value, payment_method</code>.
+          <p className="border-t border-line px-6 py-4 text-[13px] leading-5 text-muted">
+            CSV needs at minimum <code className="font-mono text-ink">order_id, order_value, payment_method</code>.
             Anything else you supply — phone, device_id, vpa, address_text, pincode, created_at,
             items, ship_distance_km — feeds more signals. Missing fields simply contribute nothing.
           </p>
         </Card>
 
         {/* ------------------------------------------------------- filters ----- */}
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex flex-wrap gap-1">
+        <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap gap-2">
             {FILTERS.map((f) => (
               <button
                 key={f.key}
                 onClick={() => setFilter(f.key)}
                 className={cn(
-                  "rounded-lg border px-2.5 py-1.5 text-[11.5px] transition-colors",
+                  "rounded-pill px-4 py-2 text-[14px] font-medium leading-4 transition-colors",
                   filter === f.key
-                    ? "border-accent/50 bg-accent/12 text-ink"
-                    : "border-line bg-surface text-muted hover:text-ink"
+                    ? "bg-ink text-white"
+                    : "bg-soft text-ink hover:bg-line"
                 )}
               >
                 {f.label}
               </button>
             ))}
           </div>
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex items-center gap-3">
             <Input
-              className="w-64"
+              className="w-72"
               placeholder="Search order, city, pincode, reason…"
               value={q}
               onChange={(e) => setQ(e.target.value)}
             />
-            <span className="text-[11.5px] text-faint">{shown.length} rows</span>
+            <span className="whitespace-nowrap text-[14px] leading-5 text-muted">{shown.length} rows</span>
           </div>
         </div>
 
@@ -262,21 +264,24 @@ export default function BatchPage() {
                     className={cn("cursor-pointer", selected?.order_id === r.order_id && "is-selected")}
                     onClick={() => setSelected(r)}
                   >
-                    <td className="num text-[11.5px] font-medium">
+                    <td className="num font-medium">
                       {r.order_id}
                       {r.label_chargeback === 1 ? (
-                        <span className="ml-1.5 rounded bg-verified/15 px-1 py-px text-[9px] font-semibold text-verified">CB</span>
+                        <span className="ml-2 rounded-pill bg-ink px-2 py-0.5 text-[11px] font-medium text-white">CB</span>
                       ) : null}
                     </td>
-                    <td className="num text-[11px] text-muted">{ts(r.created_at)}</td>
-                    <td className="num text-[11.5px]">{inr(r.order_value)}</td>
+                    <td className="num text-[13px] text-muted">{ts(r.created_at)}</td>
+                    <td className="num">{inr(r.order_value)}</td>
                     <td>
                       <span className={cn(
-                        "rounded border px-1.5 py-0.5 text-[10px]",
+                        "inline-flex items-center gap-1.5 rounded-pill px-2.5 py-1 text-[13px] leading-4",
                         r.payment_method === "COD"
-                          ? "border-review/35 bg-review/10 text-review"
-                          : "border-line bg-raised text-muted"
+                          ? "bg-soft font-medium text-ink"
+                          : "text-muted"
                       )}>
+                        {r.payment_method === "COD" ? (
+                          <span className="h-1.5 w-1.5 rounded-pill bg-review" />
+                        ) : null}
                         {r.payment_method}
                       </span>
                     </td>
@@ -286,18 +291,18 @@ export default function BatchPage() {
                         <Link
                           href={`/ring/${r.ring_id}`}
                           onClick={(e) => e.stopPropagation()}
-                          className="num text-[11px] text-block hover:underline"
+                          className="num text-[13px] font-medium text-ink underline underline-offset-4"
                         >
                           {r.ring_id} · {(r.ring_score ?? 0).toFixed(2)}
                         </Link>
                       ) : (
-                        <span className="text-[11px] text-faint">—</span>
+                        <span className="text-[13px] text-faint">—</span>
                       )}
                     </td>
                     <td><RiskMeter value={r.risk_score ?? 0} width={44} /></td>
-                    <td>{r.decision ? <DecisionBadge decision={r.decision} size="sm" /> : <span className="text-[11px] text-faint">unscored</span>}</td>
+                    <td>{r.decision ? <DecisionBadge decision={r.decision} size="sm" /> : <span className="text-[13px] text-faint">unscored</span>}</td>
                     <td className="max-w-0">
-                      <span className="block truncate text-[11.5px] text-muted">{r.reasons?.[0] ?? "—"}</span>
+                      <span className="block truncate text-[13px] text-muted">{r.reasons?.[0] ?? "—"}</span>
                     </td>
                     <td onClick={(e) => e.stopPropagation()}>
                       <Why reasons={r.reasons ?? []} />
@@ -316,7 +321,7 @@ export default function BatchPage() {
           </div>
         </Card>
 
-        <p className="text-[11px] leading-relaxed text-faint">
+        <p className="max-w-3xl text-[14px] leading-5 text-muted">
           Click any row for the full decision: exact feature vector, ranked model
           contributions, contributing signals, and the override / verify / evidence
           actions — each of which appends to the audit chain.
@@ -342,11 +347,11 @@ function Th({ k, sort, asc, setSort, setAsc, children, className }: {
   return (
     <th className={className}>
       <button
-        className={cn("inline-flex items-center gap-1 hover:text-ink", active && "text-ink")}
+        className={cn("inline-flex items-center gap-1.5 hover:text-ink", active && "font-medium text-ink")}
         onClick={() => (active ? setAsc(!asc) : (setSort(k), setAsc(false)))}
       >
         {children}
-        {active ? (asc ? <ArrowUp size={10} /> : <ArrowDown size={10} />) : null}
+        {active ? (asc ? <ArrowUp size={13} /> : <ArrowDown size={13} />) : null}
       </button>
     </th>
   );

@@ -92,7 +92,7 @@ export default function VerifyPage() {
   const stepIdx = STEPS.findIndex((s) => s.key === step);
 
   return (
-    <div className="pb-14">
+    <div>
       <PageHeader
         eyebrow="Verifier · bounded workflow"
         title="Hold, verify, release"
@@ -108,17 +108,18 @@ export default function VerifyPage() {
           </>
         }
         right={
-          <span className="rounded-md border border-hold/35 bg-hold/10 px-2.5 py-1.5 text-[10.5px] font-medium text-hold">
-            mock SMS channel — no provider wired
+          <span className="inline-flex items-center gap-2 rounded-pill bg-soft px-4 py-2.5 text-[14px] font-medium leading-4 text-ink">
+            <span className="h-1.5 w-1.5 rounded-pill bg-hold" />
+            Mock SMS channel — no provider wired
           </span>
         }
       />
 
-      <div className="grid gap-4 px-7 pt-6 xl:grid-cols-[380px_1fr]">
+      <div className="shell grid gap-6 py-12 xl:grid-cols-[380px_1fr]">
         {/* --------------------------------------------------------- queue ----- */}
         <Card className="overflow-hidden">
           <CardHeader title="Hold queue" hint={`${orders.length} order(s) awaiting verification`} />
-          <div className="max-h-[calc(100vh-260px)] divide-y divide-line-soft overflow-auto">
+          <div className="max-h-[calc(100vh-260px)] divide-y divide-line overflow-auto">
             {orders.map((o) => {
               const v = o.verification;
               return (
@@ -126,24 +127,26 @@ export default function VerifyPage() {
                   key={o.order_id}
                   onClick={() => select(o)}
                   className={cn(
-                    "w-full px-4 py-3 text-left transition-colors hover:bg-raised/60",
-                    active === o.order_id && "bg-accent/10"
+                    "w-full border-l-4 px-5 py-4 text-left transition-colors",
+                    active === o.order_id
+                      ? "border-l-ink bg-soft"
+                      : "border-l-transparent hover:bg-soft"
                   )}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="num text-[12px] font-semibold text-ink">{o.order_id}</span>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="num text-[16px] font-medium text-ink">{o.order_id}</span>
                     <VerifyChip status={v?.status} />
                   </div>
-                  <div className="mt-1 flex items-center gap-2 text-[11px] text-muted">
+                  <div className="mt-1.5 flex items-center gap-2 text-[13px] text-muted">
                     <span className="num">{inr(o.order_value)}</span>
                     <span>·</span>
                     <span>{o.payment_method}</span>
                     <span>·</span>
                     <span className="truncate">{o.city_state}</span>
                   </div>
-                  <div className="mt-1.5"><RiskMeter value={o.return_prob ?? 0} width={80} /></div>
+                  <div className="mt-3"><RiskMeter value={o.return_prob ?? 0} width={80} /></div>
                   {v?.attempts ? (
-                    <p className="mt-1 text-[10px] text-review">
+                    <p className="mt-2 text-[13px] leading-5 text-muted">
                       {v.attempts} of {policy?.otp_max_attempts ?? 2} attempts used
                     </p>
                   ) : null}
@@ -152,7 +155,7 @@ export default function VerifyPage() {
             })}
             {queue.loading ? <Spinner /> : null}
             {!queue.loading && !orders.length ? (
-              <div className="px-4 py-10 text-center text-[11.5px] text-faint">
+              <div className="px-5 py-12 text-center text-[14px] leading-5 text-muted">
                 Nothing held right now. Score the full 400-order stream on the Batch page
                 to populate the queue.
               </div>
@@ -178,32 +181,32 @@ export default function VerifyPage() {
                 />
 
                 {/* progress */}
-                <div className="px-5 py-5">
-                  <div className="flex items-center">
+                <div className="px-6 py-8">
+                  <div className="flex items-start">
                     {STEPS.map((s, i) => {
                       const done = i < stepIdx, now = i === stepIdx;
                       return (
                         <div key={s.key} className="flex flex-1 items-center last:flex-none">
-                          <div className="flex flex-col items-center gap-1.5">
+                          <div className="flex flex-col items-center gap-2.5">
                             <div className={cn(
-                              "flex h-7 w-7 items-center justify-center rounded-full border text-[10px] font-semibold transition-colors",
-                              done ? "border-allow/50 bg-allow/15 text-allow"
-                                : now ? "border-accent bg-accent/15 text-accent"
-                                : "border-line bg-raised text-faint"
+                              "flex h-9 w-9 items-center justify-center rounded-pill text-[14px] font-medium transition-colors",
+                              done ? "bg-ink text-white"
+                                : now ? "bg-ink text-white"
+                                : "bg-soft text-faint"
                             )}>
-                              {done ? <CheckCircle2 size={13} /> : i + 1}
+                              {done ? <CheckCircle2 size={16} /> : i + 1}
                             </div>
                             <div className="text-center">
-                              <div className={cn("text-[10.5px] font-medium",
-                                                 now ? "text-ink" : done ? "text-allow" : "text-faint")}>
+                              <div className={cn("text-[14px] font-medium leading-4",
+                                                 now || done ? "text-ink" : "text-faint")}>
                                 {s.label}
                               </div>
-                              <div className="text-[9px] italic text-faint">{s.hinglish}</div>
+                              <div className="mt-1 text-[12px] leading-4 text-muted">{s.hinglish}</div>
                             </div>
                           </div>
                           {i < STEPS.length - 1 ? (
-                            <div className={cn("mx-1.5 -mt-6 h-px flex-1",
-                                               i < stepIdx ? "bg-allow/50" : "bg-line")} />
+                            <div className={cn("mx-2 mt-[18px] h-0.5 flex-1 self-start",
+                                               i < stepIdx ? "bg-ink" : "bg-line")} />
                           ) : null}
                         </div>
                       );
@@ -212,42 +215,42 @@ export default function VerifyPage() {
                 </div>
 
                 {/* the customer-facing panel */}
-                <div className="border-t border-line-soft px-5 py-5">
-                  <div className="grid gap-5 lg:grid-cols-2">
+                <div className="border-t border-line px-6 py-8">
+                  <div className="grid gap-8 lg:grid-cols-2">
                     <div>
-                      <div className="rounded-xl border border-line bg-raised/50 p-4">
-                        <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-widest text-hold">
-                          <ShieldCheck size={13} /> Customer sees
+                      <div className="rounded-xl bg-soft p-6">
+                        <div className="flex items-center gap-2.5 text-[14px] font-medium leading-4 text-muted">
+                          <ShieldCheck size={16} /> Customer sees
                         </div>
-                        <p className="mt-2.5 text-[13px] font-medium leading-relaxed text-ink">
+                        <p className="mt-4 text-[18px] font-medium leading-6 text-ink">
                           Aapka order verification ke liye roka gaya hai — kripya SMS par
                           aaya 6-digit OTP daalein.
                         </p>
-                        <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+                        <p className="mt-3 text-[14px] leading-5 text-muted">
                           Your order is on hold for verification. Please enter the 6-digit
                           code we sent to your registered mobile number.
                         </p>
                       </div>
 
-                      <div className="mt-3.5 space-y-2.5">
+                      <div className="mt-6 space-y-4">
                         <Button className="w-full" disabled={busy || step === "released"} onClick={sendOtp}>
-                          <Send size={13} /> {demoOtp ? "Resend OTP (mock)" : "Send OTP (mock)"}
+                          <Send size={15} /> {demoOtp ? "Resend OTP (mock)" : "Send OTP (mock)"}
                         </Button>
                         {demoOtp ? (
-                          <div className="rounded-lg border border-review/35 bg-review/[0.07] px-3 py-2.5">
-                            <div className="text-[9.5px] font-semibold uppercase tracking-widest text-review">
+                          <div className="rounded-xl bg-ink px-6 py-5 text-white">
+                            <div className="text-[12px] font-medium uppercase leading-5 tracking-[0.08em] text-[#afafaf]">
                               Demo only — no SMS provider configured
                             </div>
-                            <div className="num mt-1 text-[22px] font-bold tracking-[0.3em] text-ink">
+                            <div className="num mt-2 text-[32px] font-bold leading-10 tracking-[0.2em]">
                               {demoOtp}
                             </div>
-                            <p className="mt-1 text-[10px] leading-relaxed text-faint">
+                            <p className="mt-2 text-[13px] leading-5 text-[#afafaf]">
                               Stored server-side only as a salted SHA-256 hash. In production
                               this field is never populated.
                             </p>
                           </div>
                         ) : null}
-                        <div className="flex gap-2">
+                        <div className="flex gap-3">
                           <Input
                             value={otp}
                             onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
@@ -259,7 +262,7 @@ export default function VerifyPage() {
                             Verify
                           </Button>
                         </div>
-                        <p className="text-[10.5px] leading-relaxed text-faint">
+                        <p className="text-[14px] leading-5 text-muted">
                           Try a wrong code to watch the stopping rule fire — after{" "}
                           {policy?.otp_max_attempts ?? 2} failures the order is locked and
                           escalated to a human rather than silently released.
@@ -268,30 +271,30 @@ export default function VerifyPage() {
                     </div>
 
                     <div>
-                      <div className="text-[10px] font-semibold uppercase tracking-widest text-faint">
+                      <div className="text-[12px] font-medium uppercase leading-5 tracking-[0.08em] text-muted">
                         Why this order was held
                       </div>
-                      <ul className="mt-2 space-y-1.5">
+                      <ul className="mt-4 space-y-2">
                         {(order.reasons ?? []).slice(0, 4).map((r, i) => (
-                          <li key={i} className="flex gap-2 rounded-lg border border-line-soft bg-raised/40 px-3 py-2 text-[11px] leading-snug text-ink">
-                            <span className="mt-[6px] h-1 w-1 shrink-0 rounded-full bg-hold" />
+                          <li key={i} className="flex gap-3 rounded-xl bg-soft px-4 py-3 text-[14px] leading-5 text-ink">
+                            <span className="mt-2 h-1 w-1 shrink-0 rounded-pill bg-hold" />
                             {r}
                           </li>
                         ))}
                       </ul>
                       {order.signals?.length ? (
-                        <div className="mt-3 flex flex-wrap gap-1.5">
+                        <div className="mt-4 flex flex-wrap gap-2">
                           {order.signals.slice(0, 6).map((s, i) => <SignalChip key={i} signal={s} />)}
                         </div>
                       ) : null}
-                      <div className="mt-3 grid grid-cols-2 gap-2 text-[11px]">
-                        <Fact icon={<Timer size={12} />} k="Expiry"
+                      <div className="mt-6 grid grid-cols-2 gap-3">
+                        <Fact icon={<Timer size={14} />} k="Expiry"
                               v={`${policy?.otp_expiry_minutes ?? 10} min`} />
-                        <Fact icon={<Lock size={12} />} k="Attempt limit"
+                        <Fact icon={<Lock size={14} />} k="Attempt limit"
                               v={`${policy?.otp_max_attempts ?? 2}`} />
-                        <Fact icon={<ShieldCheck size={12} />} k="Attempts used"
+                        <Fact icon={<ShieldCheck size={14} />} k="Attempts used"
                               v={String(order.verification?.attempts ?? 0)} />
-                        <Fact icon={<CheckCircle2 size={12} />} k="State"
+                        <Fact icon={<CheckCircle2 size={14} />} k="State"
                               v={order.verification?.status ?? "not requested"} />
                       </div>
                     </div>
@@ -301,24 +304,22 @@ export default function VerifyPage() {
 
               <Card>
                 <CardHeader title="Audit progression" hint="Every step below wrote a record to audit/audit.jsonl" />
-                <div className="divide-y divide-line-soft">
+                <div className="divide-y divide-line">
                   {log.map((l, i) => (
-                    <div key={i} className="flex gap-3 px-5 py-3">
-                      <div className={cn("mt-1 h-1.5 w-1.5 shrink-0 rounded-full",
-                                         l.ok ? "bg-allow" : "bg-block")} />
+                    <div key={i} className="flex gap-4 px-6 py-4">
+                      <div className={cn("mt-2 h-1.5 w-1.5 shrink-0 rounded-pill",
+                                         l.ok ? "bg-allow" : "bg-ink")} />
                       <div className="min-w-0">
-                        <p className={cn("text-[12px] font-medium", l.ok ? "text-ink" : "text-block")}>
-                          {l.en}
-                        </p>
-                        {l.hi ? <p className="mt-0.5 text-[11px] italic text-muted">{l.hi}</p> : null}
+                        <p className="text-[16px] font-medium leading-5 text-ink">{l.en}</p>
+                        {l.hi ? <p className="mt-1.5 text-[14px] leading-5 text-muted">{l.hi}</p> : null}
                         {l.audit ? (
-                          <p className="num mt-0.5 text-[10px] text-faint">audit {l.audit}</p>
+                          <p className="num mt-1.5 text-[13px] leading-5 text-faint">audit {l.audit}</p>
                         ) : null}
                       </div>
                     </div>
                   ))}
                   {!log.length ? (
-                    <div className="px-5 py-8 text-center text-[11.5px] text-faint">
+                    <div className="px-6 py-12 text-center text-[14px] leading-5 text-muted">
                       Nothing yet — send an OTP to start the flow.
                     </div>
                   ) : null}
@@ -334,26 +335,32 @@ export default function VerifyPage() {
 
 function Fact({ icon, k, v }: { icon: React.ReactNode; k: string; v: string }) {
   return (
-    <div className="flex items-center gap-2 rounded-lg border border-line-soft bg-raised/40 px-2.5 py-2">
-      <span className="text-faint">{icon}</span>
-      <span className="text-[10.5px] text-faint">{k}</span>
-      <span className="num ml-auto text-[11px] text-ink">{v}</span>
+    <div className="flex items-center gap-2.5 rounded-xl bg-soft px-4 py-3">
+      <span className="text-muted">{icon}</span>
+      <span className="text-[13px] leading-5 text-muted">{k}</span>
+      <span className="num ml-auto text-[14px] font-medium leading-5 text-ink">{v}</span>
     </div>
   );
 }
 
+/** Verification state. Terminal states get the ink fill; the rest stay grey. */
 function VerifyChip({ status }: { status?: string }) {
-  const map: Record<string, string> = {
-    sent: "border-hold/40 bg-hold/10 text-hold",
-    verified: "border-allow/40 bg-allow/10 text-allow",
-    locked: "border-block/40 bg-block/10 text-block",
-    expired: "border-review/40 bg-review/10 text-review",
-  };
   const s = status ?? "awaiting";
+  const dark = s === "locked" || s === "verified";
+  const dot: Record<string, string> = {
+    sent: "bg-hold", verified: "bg-white", locked: "bg-white", expired: "bg-review",
+  };
+  const label: Record<string, string> = {
+    sent: "Sent", verified: "Verified", locked: "Locked",
+    expired: "Expired", awaiting: "Awaiting",
+  };
   return (
-    <span className={cn("rounded border px-1.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-wider",
-                        map[s] ?? "border-line bg-raised text-faint")}>
-      {s}
+    <span className={cn(
+      "inline-flex shrink-0 items-center gap-1.5 rounded-pill px-2.5 py-1 text-[13px] font-medium leading-4",
+      dark ? "bg-ink text-white" : "bg-soft text-ink"
+    )}>
+      <span className={cn("h-1.5 w-1.5 rounded-pill", dot[s] ?? "bg-faint")} />
+      {label[s] ?? s}
     </span>
   );
 }
