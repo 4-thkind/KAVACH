@@ -2,39 +2,39 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: dark; }
+:root { color-scheme: light; }
 
 html, body { height: 100%; }
 
 body {
   @apply bg-base text-ink antialiased;
-  font-feature-settings: "cv02", "cv03", "cv04", "tnum";
+  font-feature-settings: "tnum";
 }
 
 /* Restrained scrollbars — this is a dense console, chrome should recede. */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { @apply rounded-full bg-line; }
-::-webkit-scrollbar-thumb:hover { @apply bg-line-soft; }
+::-webkit-scrollbar-thumb { @apply rounded-pill bg-line; }
+::-webkit-scrollbar-thumb:hover { @apply bg-faint; }
 
-/* Subtle vertical gradient on the page ground; no glassmorphism, no noise. */
-.page-ground {
-  background:
-    radial-gradient(1200px 480px at 78% -12%, rgba(61,123,255,0.09), transparent 62%),
-    radial-gradient(900px 420px at 8% 4%, rgba(61,123,255,0.05), transparent 58%);
-}
+/* Page container — 1200px cap, 32px desktop gutters, 16px on mobile. */
+.shell { @apply mx-auto w-full max-w-[1200px] px-4 md:px-8; }
 
-/* Dense data table used across /batch, /audit and the ring member list. */
-.dt { @apply w-full border-collapse text-[12px]; }
+/* Dense data table. Header on canvas-soft, hairline rows, no zebra. */
+.dt { @apply w-full border-collapse text-[13px]; }
 .dt thead th {
-  @apply sticky top-0 z-10 border-b border-line bg-surface px-3 py-2.5 text-left
-         text-[10px] font-semibold uppercase tracking-widest text-faint;
+  @apply sticky top-0 z-10 border-b border-line bg-soft px-4 py-3 text-left
+         text-[13px] font-medium text-muted;
 }
-.dt tbody td { @apply border-b border-line-soft px-3 py-2.5 align-middle text-ink; }
-.dt tbody tr:hover { @apply bg-raised/55; }
-.dt tbody tr.is-selected { @apply bg-accent/10; }
+.dt tbody td { @apply border-b border-line px-4 py-3 align-middle text-ink; }
+.dt tbody tr:last-child td { @apply border-b-0; }
+.dt tbody tr:hover { @apply bg-raised; }
+.dt tbody tr.is-selected { @apply bg-soft; }
 
 .num { @apply font-mono tabular-nums; }
+
+/* Sentence-case display type. Never letter-spaced — the tracking is part of the voice. */
+.display { @apply font-bold tracking-normal text-ink; }
 
 /* React Flow overrides so the ring graph matches the console, not the library. */
 .react-flow__attribution { display: none !important; }
@@ -43,16 +43,16 @@ body {
 /* reactflow/dist/style.css is imported inside the page component and therefore wins
    the cascade; these need !important to land. */
 .react-flow__controls {
-  box-shadow: none !important;
-  border: 1px solid #1C2542 !important;
-  border-radius: 6px;
+  box-shadow: rgba(0, 0, 0, 0.16) 0px 2px 8px 0px !important;
+  border: 1px solid #e2e2e2 !important;
+  border-radius: 999px;
   overflow: hidden;
 }
 .react-flow__controls-button {
-  background: #111830 !important;
-  border-bottom: 1px solid #1C2542 !important;
-  width: 24px !important;
-  height: 24px !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid #e2e2e2 !important;
+  width: 26px !important;
+  height: 26px !important;
 }
-.react-flow__controls-button:hover { background: #1C2542 !important; }
-.react-flow__controls-button svg { fill: #E8EDF8 !important; }
+.react-flow__controls-button:hover { background: #efefef !important; }
+.react-flow__controls-button svg { fill: #000000 !important; }

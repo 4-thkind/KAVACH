@@ -3,44 +3,71 @@ import type { Config } from "tailwindcss";
 /**
  * KAVACH visual system.
  *
- * Dark navy foundations, one restrained accent, and a severity ramp that is the only
- * place saturated colour is allowed. Risk state must be readable at a glance from
- * across a room during a demo, so severity colours never compete with decoration.
+ * A black-and-white duet. Ink is the only conversion colour — every primary action,
+ * every emphatic state, the footer. Everything else is canvas white and four greys.
+ * The pill (999px) is the interactive signature; cards sit at 16px.
+ *
+ * The one deliberate departure: decision state keeps a muted severity hue, carried on a
+ * 6px dot rather than a filled badge. This is a risk console — an operator has to read
+ * allow/review/hold/block across a room — so the ramp survives, desaturated to print
+ * weights so it never competes with the ink/canvas structure.
  */
 const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        base: "#060911",       // page
-        surface: "#0B1020",    // cards
-        raised: "#111830",     // rows, inputs
-        line: "#1C2542",       // borders
-        "line-soft": "#151D35",
-        ink: "#E8EDF8",
-        muted: "#8C9AB6",
-        faint: "#5C6884",
-        accent: "#3D7BFF",     // Razorpay-inspired blue, not Razorpay's mark
-        "accent-dim": "#1E3A8A",
-        allow: "#22C55E",
-        review: "#F0A72B",
-        hold: "#38BDF8",
-        block: "#F04A5A",
-        verified: "#A78BFA",
+        base: "#ffffff",         // page canvas
+        surface: "#ffffff",      // cards
+        raised: "#f3f3f3",       // rows, inputs (canvas-softer)
+        soft: "#efefef",         // chips, subtle pills (canvas-soft)
+        line: "#e2e2e2",         // borders (surface-pressed)
+        ink: "#000000",
+        muted: "#5e5e5e",        // body
+        faint: "#afafaf",        // mute — placeholders, fine print
+        mid: "#4b4b4b",          // hairline-mid — muted links
+        elevated: "#282828",     // near-black hover on dark controls
+        accent: "#000000",       // the brand has no second accent; ink is the accent
+        "accent-dim": "#282828",
+        link: "#0000ee",
+
+        // Severity ramp — print weights, dots only. Never a page-level accent.
+        allow: "#0b6b3f",
+        review: "#8a5a00",
+        hold: "#1f4f8f",
+        block: "#000000",
+        verified: "#5b3d8f",
       },
       fontFamily: {
-        sans: ['"Inter"', "ui-sans-serif", "system-ui", "-apple-system",
+        sans: ["var(--font-inter)", "ui-sans-serif", "system-ui", "-apple-system",
                '"Segoe UI"', "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
         mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "Menlo",
                "Consolas", "monospace"],
       },
       spacing: { "8.5": "2.125rem" },
+      borderRadius: {
+        md: "8px",
+        lg: "12px",
+        xl: "16px",
+        pill: "999px",
+        tab: "36px",
+      },
       fontSize: {
         "2xs": ["0.6875rem", { lineHeight: "1rem" }],
+        // Display scale — weight 700, sentence case, tight leading, never letter-spaced.
+        "display-sm": ["20px", { lineHeight: "28px", fontWeight: "700" }],
+        "display-md": ["24px", { lineHeight: "32px", fontWeight: "700" }],
+        "display-lg": ["32px", { lineHeight: "40px", fontWeight: "700" }],
+        "display-xl": ["36px", { lineHeight: "44px", fontWeight: "700" }],
+        "display-xxl": ["52px", { lineHeight: "64px", fontWeight: "700" }],
       },
       boxShadow: {
-        panel: "0 1px 0 0 rgba(255,255,255,0.03) inset, 0 8px 24px -12px rgba(0,0,0,0.8)",
-        pop: "0 12px 40px -12px rgba(0,0,0,0.85)",
+        // Level 0 flat is the default. Shadow is reserved for floating pills and
+        // the two surfaces that genuinely overlay content.
+        panel: "none",
+        card: "rgba(0,0,0,0.12) 0px 4px 16px 0px",
+        pop: "rgba(0,0,0,0.16) 0px 4px 16px 0px",
+        pill: "rgba(0,0,0,0.16) 0px 2px 8px 0px",
       },
       keyframes: {
         "fade-up": { from: { opacity: "0", transform: "translateY(4px)" },
