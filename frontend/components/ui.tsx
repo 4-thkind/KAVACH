@@ -1,9 +1,11 @@
 "use client";
 
 /**
- * KAVACH UI primitives — shadcn/ui patterns (cva variants + a `cn` merge helper),
- * hand-written rather than pulled in via the generator so the console ships with no
- * runtime UI dependency beyond Tailwind. Same API shape, same class conventions.
+ * KAVACH UI primitives — cva variants + a `cn` merge helper, hand-written rather than
+ * generated so the console ships with no runtime UI dependency beyond Tailwind.
+ *
+ * Shape language: the pill (999px) on every interactive element, 16px on every card,
+ * Level 0 flat by default. Ink is the only fill that carries emphasis.
  */
 import { cva, type VariantProps } from "class-variance-authority";
 import { clsx, type ClassValue } from "clsx";
@@ -18,24 +20,23 @@ export function cn(...inputs: ClassValue[]) {
 // ------------------------------------------------------------------ primitives ----
 export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div
-      className={cn(
-        "rounded-xl border border-line bg-surface shadow-panel",
-        className
-      )}
-      {...props}
-    />
+    <div className={cn("rounded-xl border border-line bg-surface", className)} {...props} />
   );
+}
+
+/** The grey-tinted sub-region card. */
+export function CardSoft({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+  return <div className={cn("rounded-xl bg-soft", className)} {...props} />;
 }
 
 export function CardHeader({ title, hint, right, className }: {
   title: React.ReactNode; hint?: React.ReactNode; right?: React.ReactNode; className?: string;
 }) {
   return (
-    <div className={cn("flex items-start justify-between gap-4 border-b border-line-soft px-5 py-3.5", className)}>
+    <div className={cn("flex items-start justify-between gap-4 border-b border-line px-6 py-5", className)}>
       <div className="min-w-0">
-        <h2 className="text-[13px] font-semibold tracking-wide text-ink">{title}</h2>
-        {hint ? <p className="mt-0.5 text-2xs text-faint">{hint}</p> : null}
+        <h2 className="text-[20px] font-bold leading-7 tracking-tight text-ink">{title}</h2>
+        {hint ? <p className="mt-1.5 text-[14px] leading-5 text-muted">{hint}</p> : null}
       </div>
       {right}
     </div>
@@ -43,17 +44,25 @@ export function CardHeader({ title, hint, right, className }: {
 }
 
 const buttonStyles = cva(
-  "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg text-[12.5px] font-medium transition-colors disabled:pointer-events-none disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-pill font-medium transition-colors disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2",
   {
     variants: {
       variant: {
-        default: "bg-accent text-white hover:bg-accent/90",
-        outline: "border border-line bg-raised text-ink hover:border-accent/60 hover:bg-raised/70",
-        ghost: "text-muted hover:bg-raised hover:text-ink",
-        danger: "border border-block/40 bg-block/10 text-block hover:bg-block/20",
-        success: "border border-allow/40 bg-allow/10 text-allow hover:bg-allow/20",
+        // The black pill. One per visible viewport is the whole conversion story.
+        default: "bg-ink text-white hover:bg-elevated",
+        // The white pill paired with it.
+        outline: "border border-line bg-surface text-ink hover:bg-soft",
+        // The grey tertiary pill.
+        subtle: "bg-soft text-ink hover:bg-line",
+        ghost: "text-muted hover:bg-soft hover:text-ink",
+        danger: "border border-ink bg-surface text-ink hover:bg-ink hover:text-white",
+        success: "border border-allow bg-surface text-allow hover:bg-allow hover:text-white",
       },
-      size: { sm: "h-7 px-2.5", md: "h-8.5 px-3.5 py-2", lg: "h-10 px-5 text-[13.5px]" },
+      size: {
+        sm: "h-8 px-3 text-[14px] leading-4",
+        md: "h-10 px-4 text-[16px] leading-5",
+        lg: "h-12 px-5 text-[18px] leading-6",
+      },
     },
     defaultVariants: { variant: "default", size: "md" },
   }
@@ -71,7 +80,7 @@ export function Input({ className, ...props }: React.InputHTMLAttributes<HTMLInp
   return (
     <input
       className={cn(
-        "h-8.5 w-full rounded-lg border border-line bg-raised px-3 text-[12.5px] text-ink placeholder:text-faint focus:border-accent/70 focus:outline-none focus:ring-1 focus:ring-accent/40",
+        "h-12 w-full rounded-md border border-transparent bg-soft px-4 text-[16px] leading-6 text-ink placeholder:text-faint focus:border-ink focus:outline-none",
         className
       )}
       {...props}
@@ -83,7 +92,7 @@ export function Select({ className, ...props }: React.SelectHTMLAttributes<HTMLS
   return (
     <select
       className={cn(
-        "h-8.5 rounded-lg border border-line bg-raised px-2.5 text-[12.5px] text-ink focus:border-accent/70 focus:outline-none",
+        "h-12 rounded-md border border-transparent bg-soft px-3 text-[16px] leading-6 text-ink focus:border-ink focus:outline-none",
         className
       )}
       {...props}
@@ -92,32 +101,37 @@ export function Select({ className, ...props }: React.SelectHTMLAttributes<HTMLS
 }
 
 // ------------------------------------------------------------------ risk states ---
+/**
+ * Decision chrome is grayscale; the severity hue rides on a 6px dot only. `block` is
+ * the exception — it gets the ink fill, because a polarity flip is the loudest thing
+ * this system can say and blocking is the loudest thing it does.
+ */
 export const DECISION_META: Record<
   string,
   { label: string; cls: string; dot: string; blurb: string }
 > = {
   allow: {
-    label: "ALLOW", cls: "border-allow/35 bg-allow/10 text-allow", dot: "bg-allow",
+    label: "Allow", cls: "border-line bg-surface text-ink", dot: "bg-allow",
     blurb: "Cleared. Money action permitted, order goes straight to dispatch.",
   },
   review: {
-    label: "REVIEW", cls: "border-review/35 bg-review/10 text-review", dot: "bg-review",
+    label: "Review", cls: "border-transparent bg-soft text-ink", dot: "bg-review",
     blurb: "Queued for a human. Nothing ships and nothing is refused until someone looks.",
   },
   hold_for_verification: {
-    label: "HOLD", cls: "border-hold/35 bg-hold/10 text-hold", dot: "bg-hold",
+    label: "Hold", cls: "border-transparent bg-soft text-ink", dot: "bg-hold",
     blurb: "Held pending OTP verification. Released automatically once the customer confirms.",
   },
   block: {
-    label: "BLOCK", cls: "border-block/35 bg-block/10 text-block", dot: "bg-block",
+    label: "Block", cls: "border-transparent bg-ink text-white", dot: "bg-white",
     blurb: "Money action prevented. No order is created with the payment provider.",
   },
   verified: {
-    label: "VERIFIED", cls: "border-verified/35 bg-verified/10 text-verified", dot: "bg-verified",
+    label: "Verified", cls: "border-line bg-surface text-ink", dot: "bg-verified",
     blurb: "Customer verified by OTP. Hold released.",
   },
   released: {
-    label: "RELEASED", cls: "border-allow/35 bg-allow/10 text-allow", dot: "bg-allow",
+    label: "Released", cls: "border-line bg-surface text-ink", dot: "bg-allow",
     blurb: "Hold lifted, order back in the dispatch queue.",
   },
 };
@@ -126,41 +140,34 @@ export function DecisionBadge({ decision, size = "md", className }: {
   decision: string; size?: "sm" | "md"; className?: string;
 }) {
   const m = DECISION_META[decision] ?? {
-    label: decision.replace(/_/g, " ").toUpperCase(),
-    cls: "border-line bg-raised text-muted", dot: "bg-faint", blurb: "",
+    label: decision.replace(/_/g, " "),
+    cls: "border-line bg-surface text-muted", dot: "bg-faint", blurb: "",
   };
   return (
     <span
       title={m.blurb}
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-md border font-semibold tracking-wider",
-        size === "sm" ? "px-1.5 py-0.5 text-[10px]" : "px-2 py-1 text-[10.5px]",
+        "inline-flex items-center gap-2 rounded-pill border font-medium",
+        size === "sm" ? "px-2.5 py-1 text-[13px] leading-4" : "px-3 py-1.5 text-[14px] leading-4",
         m.cls, className
       )}
     >
-      <span className={cn("h-1.5 w-1.5 rounded-full", m.dot)} />
+      <span className={cn("h-1.5 w-1.5 rounded-pill", m.dot)} />
       {m.label}
     </span>
   );
 }
 
-const SEVERITY_CLS: Record<string, string> = {
-  critical: "border-block/40 bg-block/10 text-block",
-  high: "border-review/40 bg-review/10 text-review",
-  medium: "border-hold/35 bg-hold/10 text-hold",
-  low: "border-line bg-raised text-muted",
+const SEVERITY_DOT: Record<string, string> = {
+  critical: "bg-block", high: "bg-review", medium: "bg-hold", low: "bg-faint",
 };
 
 export function SignalChip({ signal }: { signal: { label: string; value: string; severity: string } }) {
   return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-[11px]",
-        SEVERITY_CLS[signal.severity] ?? SEVERITY_CLS.low
-      )}
-    >
+    <span className="inline-flex items-center gap-2 rounded-pill bg-soft px-3 py-1.5 text-[14px] leading-4 text-ink">
+      <span className={cn("h-1.5 w-1.5 rounded-pill", SEVERITY_DOT[signal.severity] ?? SEVERITY_DOT.low)} />
       <span className="font-medium">{signal.label}</span>
-      <span className="font-mono text-[10.5px] opacity-70">{signal.value}</span>
+      <span className="font-mono text-[13px] text-muted">{signal.value}</span>
     </span>
   );
 }
@@ -168,13 +175,13 @@ export function SignalChip({ signal }: { signal: { label: string; value: string;
 /** Risk score as a compact bar + number. The bar is the thing you read at a glance. */
 export function RiskMeter({ value, width = 56 }: { value: number; width?: number }) {
   const pct = Math.max(0, Math.min(1, value ?? 0));
-  const color = pct >= 0.7 ? "bg-block" : pct >= 0.44 ? "bg-review" : pct >= 0.28 ? "bg-hold" : "bg-allow";
+  const color = pct >= 0.7 ? "bg-ink" : pct >= 0.44 ? "bg-review" : pct >= 0.28 ? "bg-hold" : "bg-allow";
   return (
     <div className="flex items-center gap-2">
-      <div className="h-1.5 overflow-hidden rounded-full bg-line" style={{ width }}>
-        <div className={cn("h-full rounded-full", color)} style={{ width: `${pct * 100}%` }} />
+      <div className="h-1.5 overflow-hidden rounded-pill bg-line" style={{ width }}>
+        <div className={cn("h-full rounded-pill", color)} style={{ width: `${pct * 100}%` }} />
       </div>
-      <span className="w-9 font-mono text-[11.5px] tabular-nums text-ink">{pct.toFixed(2)}</span>
+      <span className="w-9 font-mono text-[13px] tabular-nums text-ink">{pct.toFixed(2)}</span>
     </div>
   );
 }
@@ -184,17 +191,17 @@ export function Why({ reasons, label = "Why?" }: { reasons: string[]; label?: st
   if (!reasons?.length) return null;
   return (
     <span className="group relative inline-block">
-      <span className="cursor-help rounded border border-line-soft px-1.5 py-0.5 text-[10.5px] text-muted underline decoration-dotted underline-offset-2 hover:border-accent/50 hover:text-accent">
+      <span className="cursor-help rounded-pill bg-soft px-2.5 py-1 text-[13px] leading-4 font-medium text-ink hover:bg-line">
         {label}
       </span>
-      <span className="pointer-events-none absolute left-0 top-full z-50 mt-1.5 hidden w-[420px] max-w-[70vw] rounded-lg border border-line bg-surface p-3 text-left shadow-pop group-hover:block">
-        <span className="mb-1.5 block text-[10px] font-semibold uppercase tracking-widest text-faint">
+      <span className="pointer-events-none absolute left-0 top-full z-50 mt-2 hidden w-[420px] max-w-[70vw] rounded-xl border border-line bg-surface p-5 text-left shadow-pop group-hover:block">
+        <span className="mb-3 block text-[12px] font-medium uppercase leading-5 tracking-[0.08em] text-muted">
           Contributing reasons
         </span>
-        <ul className="space-y-1">
+        <ul className="space-y-2">
           {reasons.map((r, i) => (
-            <li key={i} className="flex gap-2 text-[11.5px] leading-snug text-ink">
-              <span className="mt-[6px] h-1 w-1 shrink-0 rounded-full bg-accent" />
+            <li key={i} className="flex gap-3 text-[14px] leading-5 text-ink">
+              <span className="mt-2 h-1 w-1 shrink-0 rounded-pill bg-ink" />
               <span>{r}</span>
             </li>
           ))}
@@ -204,21 +211,28 @@ export function Why({ reasons, label = "Why?" }: { reasons: string[]; label?: st
   );
 }
 
+/**
+ * A headline number. Large display figure, label above, supporting line below —
+ * the tone prop tints only the label dot, never the figure.
+ */
 export function Stat({ label, value, sub, tone = "default", hint }: {
   label: string; value: React.ReactNode; sub?: React.ReactNode;
   tone?: "default" | "good" | "warn" | "bad" | "accent"; hint?: string;
 }) {
-  const tones = {
-    default: "text-ink", good: "text-allow", warn: "text-review",
-    bad: "text-block", accent: "text-accent",
+  const dot = {
+    default: "bg-faint", good: "bg-allow", warn: "bg-review",
+    bad: "bg-ink", accent: "bg-hold",
   };
   return (
-    <Card className="p-4" title={hint}>
-      <div className="text-[10.5px] font-medium uppercase tracking-widest text-faint">{label}</div>
-      <div className={cn("mt-2 font-mono text-[26px] font-semibold leading-none tabular-nums", tones[tone])}>
+    <Card className="p-6" title={hint}>
+      <div className="flex items-center gap-2">
+        <span className={cn("h-1.5 w-1.5 rounded-pill", dot[tone])} />
+        <span className="text-[14px] font-medium leading-4 text-muted">{label}</span>
+      </div>
+      <div className="mt-4 text-[32px] font-bold leading-10 tracking-tight tabular-nums text-ink">
         {value}
       </div>
-      {sub ? <div className="mt-2 text-[11.5px] leading-snug text-muted">{sub}</div> : null}
+      {sub ? <div className="mt-3 text-[14px] leading-5 text-muted">{sub}</div> : null}
     </Card>
   );
 }
@@ -235,21 +249,25 @@ export function Drawer({ open, onClose, title, subtitle, children, width = 620 }
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
-      <div className="absolute inset-0 bg-black/65 backdrop-blur-[2px]" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/40" onClick={onClose} />
       <aside
-        className="relative flex h-full animate-slide-in flex-col border-l border-line bg-surface shadow-pop"
+        className="relative flex h-full animate-slide-in flex-col bg-surface shadow-pop"
         style={{ width: `min(${width}px, 96vw)` }}
       >
-        <header className="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
+        <header className="flex items-start justify-between gap-4 border-b border-line px-6 py-5">
           <div className="min-w-0">
-            <h3 className="truncate text-sm font-semibold text-ink">{title}</h3>
-            {subtitle ? <p className="mt-0.5 text-[11.5px] text-muted">{subtitle}</p> : null}
+            <h3 className="truncate text-[24px] font-bold leading-8 tracking-tight text-ink">{title}</h3>
+            {subtitle ? <p className="mt-1 text-[14px] leading-5 text-muted">{subtitle}</p> : null}
           </div>
-          <button onClick={onClose} className="rounded-md p-1 text-faint hover:bg-raised hover:text-ink">
-            <X size={16} />
+          <button
+            onClick={onClose}
+            aria-label="Close"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-pill bg-soft text-ink hover:bg-line"
+          >
+            <X size={18} />
           </button>
         </header>
-        <div className="flex-1 overflow-y-auto px-5 py-4">{children}</div>
+        <div className="flex-1 overflow-y-auto px-6 py-5">{children}</div>
       </aside>
     </div>
   );
@@ -259,8 +277,10 @@ export function Section({ title, children, className }: {
   title: string; children: React.ReactNode; className?: string;
 }) {
   return (
-    <section className={cn("mb-5", className)}>
-      <h4 className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-faint">{title}</h4>
+    <section className={cn("mb-8", className)}>
+      <h4 className="mb-3 text-[12px] font-medium uppercase leading-5 tracking-[0.08em] text-muted">
+        {title}
+      </h4>
       {children}
     </section>
   );
@@ -268,9 +288,9 @@ export function Section({ title, children, className }: {
 
 export function KV({ k, v, mono = false }: { k: string; v: React.ReactNode; mono?: boolean }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 border-b border-line-soft py-1.5 last:border-0">
-      <span className="shrink-0 text-[11.5px] text-muted">{k}</span>
-      <span className={cn("min-w-0 truncate text-right text-[12px] text-ink", mono && "font-mono tabular-nums")}>
+    <div className="flex items-baseline justify-between gap-4 border-b border-line py-3 last:border-0">
+      <span className="shrink-0 text-[14px] leading-5 text-muted">{k}</span>
+      <span className={cn("min-w-0 truncate text-right text-[14px] leading-5 text-ink", mono && "font-mono tabular-nums")}>
         {v}
       </span>
     </div>
@@ -279,7 +299,7 @@ export function KV({ k, v, mono = false }: { k: string; v: React.ReactNode; mono
 
 export function Empty({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-[160px] items-center justify-center rounded-lg border border-dashed border-line px-6 py-10 text-center text-[12.5px] text-faint">
+    <div className="flex min-h-[180px] items-center justify-center rounded-xl bg-soft px-8 py-12 text-center text-[16px] leading-6 text-muted">
       {children}
     </div>
   );
@@ -287,8 +307,8 @@ export function Empty({ children }: { children: React.ReactNode }) {
 
 export function Spinner({ label = "Loading" }: { label?: string }) {
   return (
-    <div className="flex items-center gap-2.5 px-1 py-8 text-[12.5px] text-faint">
-      <span className="h-3 w-3 animate-spin rounded-full border-[1.5px] border-line border-t-accent" />
+    <div className="flex items-center gap-3 px-1 py-10 text-[16px] leading-6 text-muted">
+      <span className="h-4 w-4 animate-spin rounded-pill border-2 border-line border-t-ink" />
       {label}…
     </div>
   );
@@ -296,24 +316,27 @@ export function Spinner({ label = "Loading" }: { label?: string }) {
 
 export function ErrorBox({ message }: { message: string }) {
   return (
-    <Card className="border-block/40 bg-block/5 p-4">
-      <p className="text-[12.5px] font-medium text-block">Could not reach the KAVACH API</p>
-      <p className="mt-1.5 font-mono text-[11px] leading-relaxed text-muted">{message}</p>
-      <p className="mt-2.5 text-[11.5px] text-muted">
-        Start it with <code className="rounded bg-raised px-1.5 py-0.5 font-mono text-[11px] text-ink">
+    <div className="rounded-xl bg-ink p-6 text-white">
+      <p className="text-[24px] font-bold leading-8 tracking-tight">Could not reach the Kavach API</p>
+      <p className="mt-3 font-mono text-[13px] leading-5 text-[#afafaf]">{message}</p>
+      <p className="mt-4 max-w-2xl text-[16px] leading-6 text-[#efefef]">
+        Start it with{" "}
+        <code className="rounded bg-[#282828] px-2 py-1 font-mono text-[14px]">
           uvicorn backend.app:app --port 8000
-        </code> and seed with <code className="rounded bg-raised px-1.5 py-0.5 font-mono text-[11px] text-ink">
+        </code>{" "}
+        and seed with{" "}
+        <code className="rounded bg-[#282828] px-2 py-1 font-mono text-[14px]">
           python scripts/seed_db.py
-        </code>.
+        </code>
+        .
       </p>
-    </Card>
+    </div>
   );
 }
 
 export function TestModeBadge({ mode }: { mode?: string }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-md border border-review/40 bg-review/10 px-2 py-1 text-[10px] font-semibold uppercase tracking-widest text-review">
-      <span className="h-1.5 w-1.5 animate-pulse-ring rounded-full bg-review" />
+    <span className="inline-flex items-center gap-2 rounded-pill bg-ink px-4 py-2.5 text-[14px] font-medium leading-4 text-white">
       {mode ?? "Test mode"}
     </span>
   );
@@ -321,25 +344,50 @@ export function TestModeBadge({ mode }: { mode?: string }) {
 
 export function StatusChip({ status, reviewer }: { status: string; reviewer?: string | null }) {
   const map: Record<string, string> = {
-    detected: "border-line bg-raised text-muted",
-    confirmed_abuse: "border-block/40 bg-block/10 text-block",
-    dismissed_fp: "border-allow/40 bg-allow/10 text-allow",
+    detected: "bg-soft text-muted",
+    confirmed_abuse: "bg-ink text-white",
+    dismissed_fp: "border border-line bg-surface text-ink",
   };
   const label: Record<string, string> = {
-    detected: "unreviewed",
-    confirmed_abuse: "confirmed abuse",
-    dismissed_fp: "dismissed as FP",
+    detected: "Unreviewed",
+    confirmed_abuse: "Confirmed abuse",
+    dismissed_fp: "Dismissed as FP",
   };
   return (
     <span
       title={reviewer ? `Reviewed by ${reviewer}` : "No human verdict yet"}
-      className={cn("rounded-md border px-1.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-wider",
+      className={cn("rounded-pill px-2.5 py-1 text-[13px] font-medium leading-4",
                     map[status] ?? map.detected)}
     >
       {label[status] ?? status}
     </span>
   );
 }
+
+// ------------------------------------------------------------------ charts -------
+/** Single source of truth for chart ink, so the recharts props stay in the system. */
+export const CHART = {
+  ink: "#000000",
+  body: "#5e5e5e",
+  mute: "#afafaf",
+  grid: "#e2e2e2",
+  soft: "#efefef",
+  allow: "#0b6b3f",
+  review: "#8a5a00",
+  hold: "#1f4f8f",
+  block: "#000000",
+  verified: "#5b3d8f",
+  cursor: "#00000008",
+} as const;
+
+export const TOOLTIP_STYLE = {
+  background: "#ffffff",
+  border: "1px solid #e2e2e2",
+  borderRadius: 12,
+  boxShadow: "rgba(0,0,0,0.16) 0px 4px 16px 0px",
+  fontSize: 13,
+  color: "#000000",
+} as const;
 
 // ------------------------------------------------------------------ formatting ---
 export const inr = (n: number | null | undefined) =>

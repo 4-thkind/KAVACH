@@ -1,116 +1,110 @@
 "use client";
 
-import {
-  Activity, FileSearch, GitBranch, LayoutDashboard, ShieldCheck, Table2,
-} from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import * as React from "react";
 
 import { useApi, type Health } from "@/lib/api";
 import { cn } from "@/components/ui";
 
 const LINKS = [
-  { href: "/", label: "Overview", icon: LayoutDashboard, hint: "Risk posture" },
-  { href: "/batch", label: "Batch Scoring", icon: Table2, hint: "Score & act" },
-  { href: "/ring", label: "Abuse Rings", icon: GitBranch, hint: "Graph detection" },
-  { href: "/verify", label: "Verify Queue", icon: ShieldCheck, hint: "OTP hold/release" },
-  { href: "/audit", label: "Audit Trail", icon: FileSearch, hint: "Every decision" },
-  { href: "/metrics", label: "Honest Metrics", icon: Activity, hint: "Held-out truth" },
+  { href: "/", label: "Overview" },
+  { href: "/batch", label: "Batch scoring" },
+  { href: "/ring", label: "Abuse rings" },
+  { href: "/verify", label: "Verify queue" },
+  { href: "/audit", label: "Audit trail" },
+  { href: "/metrics", label: "Metrics" },
 ];
 
 export function Nav() {
   const path = usePathname();
   const { data: health } = useApi<Health>("/health");
+  const [open, setOpen] = React.useState(false);
+
+  React.useEffect(() => setOpen(false), [path]);
+
+  const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 
   return (
-    <nav className="sticky top-0 flex h-screen w-[228px] shrink-0 flex-col border-r border-line bg-surface/70">
-      <Link href="/" className="flex items-center gap-2.5 border-b border-line px-5 py-4">
-        <Shield />
-        <div className="leading-tight">
-          <div className="text-[15px] font-bold tracking-[0.18em] text-ink">KAVACH</div>
-          <div className="text-[9.5px] uppercase tracking-[0.14em] text-faint">
-            AI Risk Manager
-          </div>
-        </div>
-      </Link>
+    <header className="sticky top-0 z-40 border-b border-line bg-base">
+      <div className="shell flex h-16 items-center gap-8">
+        <Link href="/" className="flex shrink-0 items-baseline gap-2">
+          <span className="text-[22px] font-bold leading-none tracking-tight text-ink">
+            Kavach
+          </span>
+          <span className="hidden text-[13px] font-normal leading-none text-muted sm:inline">
+            Risk
+          </span>
+        </Link>
 
-      <div className="flex-1 space-y-0.5 p-2.5">
-        {LINKS.map((l) => {
-          const active = l.href === "/" ? path === "/" : path.startsWith(l.href);
-          const Icon = l.icon;
-          return (
+        <nav className="hidden flex-1 items-center gap-1 lg:flex">
+          {LINKS.map((l) => (
             <Link
               key={l.href}
               href={l.href}
               className={cn(
-                "group flex items-center gap-2.5 rounded-lg px-3 py-2 transition-colors",
-                active
-                  ? "bg-accent/12 text-ink ring-1 ring-inset ring-accent/25"
-                  : "text-muted hover:bg-raised hover:text-ink"
+                "rounded-pill px-3 py-2 text-[16px] font-medium leading-5 transition-colors",
+                isActive(l.href)
+                  ? "bg-soft text-ink"
+                  : "text-ink hover:bg-soft"
               )}
             >
-              <Icon size={15} className={active ? "text-accent" : "text-faint group-hover:text-muted"} />
-              <span className="flex-1">
-                <span className="block text-[12.5px] font-medium">{l.label}</span>
-                <span className="block text-[10px] text-faint">{l.hint}</span>
-              </span>
+              {l.label}
             </Link>
-          );
-        })}
+          ))}
+        </nav>
+
+        <div className="ml-auto flex items-center gap-3">
+          <ApiDot health={health} />
+          <span className="hidden rounded-pill bg-ink px-4 py-2.5 text-[14px] font-medium leading-4 text-white md:inline-block">
+            {health?.money_adapter.razorpay_enabled ? "Razorpay test mode" : "Test mode"}
+          </span>
+          <button
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="flex h-10 w-10 items-center justify-center rounded-pill bg-soft text-ink lg:hidden"
+          >
+            {open ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
       </div>
 
-      <div className="space-y-2 border-t border-line p-3.5">
-        <div className="rounded-lg border border-line-soft bg-raised/60 p-2.5">
-          <div className="flex items-center gap-1.5">
-            <span
-              className={cn(
-                "h-1.5 w-1.5 rounded-full",
-                health ? "bg-allow" : "bg-block"
-              )}
-            />
-            <span className="text-[10.5px] font-medium text-ink">
-              {health ? "API connected" : "API offline"}
-            </span>
+      {open ? (
+        <nav className="border-t border-line bg-base lg:hidden">
+          <div className="shell flex flex-col py-2">
+            {LINKS.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className={cn(
+                  "border-b border-line py-4 text-[18px] font-medium leading-6 last:border-0",
+                  isActive(l.href) ? "text-ink" : "text-muted"
+                )}
+              >
+                {l.label}
+              </Link>
+            ))}
           </div>
-          {health ? (
-            <p className="mt-1 text-[10px] leading-relaxed text-faint">
-              {health.orders_in_db} orders · {health.audit_records} audit records
-            </p>
-          ) : (
-            <p className="mt-1 text-[10px] text-faint">start uvicorn on :8000</p>
-          )}
-        </div>
-
-        <div className="rounded-lg border border-review/25 bg-review/[0.06] p-2.5">
-          <div className="text-[9.5px] font-semibold uppercase tracking-widest text-review">
-            {health?.money_adapter.razorpay_enabled ? "Razorpay Test Mode" : "Test Mode"}
-          </div>
-          <p className="mt-1 text-[10px] leading-relaxed text-muted">
-            {health?.money_adapter.razorpay_enabled
-              ? `Gated on ${health.money_adapter.key_id_masked} — test orders only`
-              : health?.money_adapter.fallback_reason
-              ? `Mock adapter: ${health.money_adapter.fallback_reason}`
-              : "Internal mock money adapter — no real money, no keys required."}
-          </p>
-        </div>
-
-        <p className="px-1 text-[9.5px] leading-relaxed text-faint">
-          Defense-only. Detects and verifies abuse; never enables it.
-        </p>
-      </div>
-    </nav>
+        </nav>
+      ) : null}
+    </header>
   );
 }
 
-function Shield() {
+/** API reachability, stated as plainly as possible. */
+function ApiDot({ health }: { health: Health | null }) {
   return (
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden>
-      <path
-        d="M12 2.5 4.5 5.6v6.2c0 4.6 3.2 8.6 7.5 9.7 4.3-1.1 7.5-5.1 7.5-9.7V5.6L12 2.5Z"
-        stroke="#3D7BFF" strokeWidth="1.4" strokeLinejoin="round" fill="#3D7BFF14"
-      />
-      <path d="M8.6 12.1l2.4 2.4 4.4-4.9" stroke="#3D7BFF" strokeWidth="1.6"
-            strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
+    <span
+      title={
+        health
+          ? `${health.orders_in_db} orders · ${health.audit_records} audit records`
+          : "Start the API: uvicorn backend.app:app --port 8000"
+      }
+      className="hidden items-center gap-2 text-[14px] leading-5 text-muted sm:inline-flex"
+    >
+      <span className={cn("h-2 w-2 rounded-pill", health ? "bg-allow" : "bg-block")} />
+      {health ? `${health.orders_in_db} orders` : "API offline"}
+    </span>
   );
 }
