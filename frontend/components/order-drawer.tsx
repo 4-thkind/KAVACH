@@ -65,12 +65,12 @@ export function OrderDrawer({ order, open, onClose, onChanged }: {
       onClose={onClose}
       width={660}
       title={
-        <span className="flex items-center gap-2.5">
+        <span className="flex flex-wrap items-center gap-3">
           <span className="font-mono">{order.order_id}</span>
           <DecisionBadge decision={order.decision} size="sm" />
           {order.label_chargeback ? (
-            <span className="rounded border border-verified/40 bg-verified/10 px-1.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-wider text-verified">
-              charged back
+            <span className="rounded-pill bg-soft px-3 py-1.5 text-[13px] font-medium leading-4 text-ink">
+              Charged back
             </span>
           ) : null}
         </span>
@@ -78,25 +78,28 @@ export function OrderDrawer({ order, open, onClose, onChanged }: {
       subtitle={`${order.city_state} · ${order.payment_method} · ${inr2(order.order_value)} · ${ts(order.created_at)}`}
     >
       <Section title="Risk">
-        <div className="grid grid-cols-2 gap-3">
-          <Card className="p-3.5">
-            <div className="text-[10px] uppercase tracking-widest text-faint">Return probability</div>
-            <div className="mt-2"><RiskMeter value={order.return_prob} width={110} /></div>
-            <p className="mt-2 text-[10.5px] leading-snug text-faint">
+        <div className="grid grid-cols-2 gap-4">
+          <Card className="p-5">
+            <div className="text-[14px] leading-5 text-muted">Return probability</div>
+            <div className="mt-3"><RiskMeter value={order.return_prob} width={110} /></div>
+            <p className="mt-3 text-[13px] leading-5 text-muted">
               Calibrated — read it as “this many orders in a hundred like this come back”.
             </p>
           </Card>
-          <Card className="p-3.5">
-            <div className="text-[10px] uppercase tracking-widest text-faint">Ring linkage</div>
+          <Card className="p-5">
+            <div className="text-[14px] leading-5 text-muted">Ring linkage</div>
             {order.is_ring ? (
               <>
-                <div className="mt-2"><RiskMeter value={order.ring_score} width={110} /></div>
-                <Link href={`/ring/${order.ring_id}`} className="mt-2 inline-block text-[11px] text-accent hover:underline">
-                  Open {order.ring_id} graph →
+                <div className="mt-3"><RiskMeter value={order.ring_score} width={110} /></div>
+                <Link
+                  href={`/ring/${order.ring_id}`}
+                  className="mt-3 inline-block text-[14px] font-medium leading-5 text-ink underline underline-offset-4"
+                >
+                  Open {order.ring_id} graph
                 </Link>
               </>
             ) : (
-              <p className="mt-3 text-[11.5px] text-muted">
+              <p className="mt-3 text-[14px] leading-5 text-muted">
                 Not linked to any detected cluster.
               </p>
             )}
@@ -105,11 +108,11 @@ export function OrderDrawer({ order, open, onClose, onChanged }: {
       </Section>
 
       <Section title={`Why this decision (${order.reasons?.length ?? 0} reasons)`}>
-        <ul className="space-y-1.5">
+        <ul className="space-y-2">
           {(order.reasons ?? []).map((r, i) => (
-            <li key={i} className="flex gap-2.5 rounded-lg border border-line-soft bg-raised/40 px-3 py-2">
-              <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-accent" />
-              <span className="text-[11.5px] leading-relaxed text-ink">{r}</span>
+            <li key={i} className="flex gap-3 rounded-xl bg-soft px-4 py-3">
+              <span className="mt-2 h-1 w-1 shrink-0 rounded-pill bg-ink" />
+              <span className="text-[14px] leading-5 text-ink">{r}</span>
             </li>
           ))}
         </ul>
@@ -117,7 +120,7 @@ export function OrderDrawer({ order, open, onClose, onChanged }: {
 
       {order.signals?.length ? (
         <Section title="Contributing signals">
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-2">
             {order.signals.map((s, i) => <SignalChip key={i} signal={s} />)}
           </div>
         </Section>
@@ -125,44 +128,45 @@ export function OrderDrawer({ order, open, onClose, onChanged }: {
 
       {contribs.length ? (
         <Section title="Model contributions (exact SHAP values)">
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             {contribs.map((c) => {
               const w = (Math.abs(c.contribution) / maxAbs) * 100;
               const pos = c.contribution > 0;
               return (
-                <div key={c.feature} className="flex items-center gap-2.5">
-                  <span className="w-[190px] shrink-0 truncate font-mono text-[10.5px] text-muted">
+                <div key={c.feature} className="flex items-center gap-3">
+                  <span className="w-[190px] shrink-0 truncate font-mono text-[13px] text-muted">
                     {c.feature}
                   </span>
-                  <span className="w-11 shrink-0 text-right font-mono text-[10.5px] text-faint">
+                  <span className="w-11 shrink-0 text-right font-mono text-[13px] text-faint">
                     {Number.isInteger(c.value) ? c.value : c.value.toFixed(2)}
                   </span>
-                  <div className="flex h-3.5 flex-1 items-center">
+                  <div className="flex h-4 flex-1 items-center">
                     <div className="flex w-1/2 justify-end">
-                      {!pos ? <div className="h-1.5 rounded-l-full bg-allow/70" style={{ width: `${w}%` }} /> : null}
+                      {!pos ? <div className="h-2 rounded-l-pill bg-allow" style={{ width: `${w}%` }} /> : null}
                     </div>
-                    <div className="h-3 w-px bg-line" />
+                    <div className="h-3.5 w-px bg-line" />
                     <div className="w-1/2">
-                      {pos ? <div className="h-1.5 rounded-r-full bg-block/75" style={{ width: `${w}%` }} /> : null}
+                      {pos ? <div className="h-2 rounded-r-pill bg-ink" style={{ width: `${w}%` }} /> : null}
                     </div>
                   </div>
-                  <span className={`w-14 shrink-0 text-right font-mono text-[10.5px] ${pos ? "text-block" : "text-allow"}`}>
+                  <span className={`w-14 shrink-0 text-right font-mono text-[13px] ${pos ? "text-ink" : "text-allow"}`}>
                     {c.contribution > 0 ? "+" : ""}{c.contribution.toFixed(3)}
                   </span>
                 </div>
               );
             })}
           </div>
-          <p className="mt-2 text-[10.5px] text-faint">
-            Red pushes the return probability up, green pushes it down. Values are the
-            booster’s exact per-feature contributions, not an approximation.
+          <p className="mt-4 text-[13px] leading-5 text-muted">
+            Bars to the right (black) push the return probability up; bars to the left
+            (green) push it down. Values are the booster’s exact per-feature
+            contributions, not an approximation.
           </p>
         </Section>
       ) : null}
 
       {order.features ? (
         <Section title="Feature vector at scoring time">
-          <Card className="px-3.5 py-1">
+          <Card className="px-5 py-2">
             {Object.entries(order.features).map(([k, v]) => (
               <KV key={k} k={k} v={String(v)} mono />
             ))}
@@ -171,7 +175,7 @@ export function OrderDrawer({ order, open, onClose, onChanged }: {
       ) : null}
 
       <Section title="Order record">
-        <Card className="px-3.5 py-1">
+        <Card className="px-5 py-2">
           <KV k="Customer" v={order.customer_id ?? "—"} mono />
           <KV k="Phone (masked)" v={order.phone ?? "—"} mono />
           <KV k="UPI VPA" v={order.vpa || "—"} mono />
@@ -182,7 +186,7 @@ export function OrderDrawer({ order, open, onClose, onChanged }: {
             <KV
               k="Ground truth"
               v={
-                <span className="text-[11px]">
+                <span className="text-[13px]">
                   returned={order.label_return} · ring={order.label_abuse_ring} · chargeback=
                   {order.label_chargeback}
                 </span>
@@ -194,40 +198,44 @@ export function OrderDrawer({ order, open, onClose, onChanged }: {
       </Section>
 
       <Section title="Actions — every one of these is audit logged">
-        <div className="space-y-2.5">
-          <div className="grid grid-cols-2 gap-2">
+        <div className="space-y-4">
+          <div className="grid grid-cols-2 gap-3">
             <Input value={reviewer} onChange={(e) => setReviewer(e.target.value)} placeholder="Reviewer name" />
             <Input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Justification (required to override)" />
           </div>
-          <div className="flex flex-wrap gap-2">
-            <Button variant="success" disabled={busy !== null} onClick={() => act("override", "allow")}>
-              <Gavel size={13} /> Override → ALLOW
+          <div className="flex flex-wrap gap-3">
+            <Button size="sm" variant="success" disabled={busy !== null} onClick={() => act("override", "allow")}>
+              <Gavel size={14} /> Override to allow
             </Button>
-            <Button variant="outline" disabled={busy !== null} onClick={() => act("override", "review")}>
-              Override → REVIEW
+            <Button size="sm" variant="outline" disabled={busy !== null} onClick={() => act("override", "review")}>
+              Override to review
             </Button>
-            <Button variant="danger" disabled={busy !== null} onClick={() => act("override", "block")}>
-              Override → BLOCK
+            <Button size="sm" variant="danger" disabled={busy !== null} onClick={() => act("override", "block")}>
+              Override to block
             </Button>
-            <Button variant="outline" disabled={busy !== null} onClick={() => act("verify")}>
-              <ShieldCheck size={13} /> Send OTP
+            <Button size="sm" variant="subtle" disabled={busy !== null} onClick={() => act("verify")}>
+              <ShieldCheck size={14} /> Send OTP
             </Button>
-            <Button variant="outline" disabled={busy !== null} onClick={() => act("evidence")}>
-              <FileText size={13} /> Build evidence packet
+            <Button size="sm" variant="subtle" disabled={busy !== null} onClick={() => act("evidence")}>
+              <FileText size={14} /> Build evidence packet
             </Button>
             <a
               href={`${API}/evidence/${order.order_id}/pdf`}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex h-8.5 items-center rounded-lg border border-line bg-raised px-3.5 text-[12.5px] text-muted hover:text-ink"
+              className="inline-flex h-8 items-center rounded-pill bg-soft px-3 text-[14px] font-medium leading-4 text-ink transition-colors hover:bg-line"
             >
               Open packet PDF
             </a>
           </div>
           {msg ? (
-            <p className={`text-[11.5px] ${msg.ok ? "text-allow" : "text-block"}`}>{msg.text}</p>
+            <p className={`flex items-start gap-2.5 rounded-xl px-4 py-3 text-[14px] leading-5 ${
+              msg.ok ? "bg-soft text-ink" : "bg-ink text-white"
+            }`}>
+              {msg.text}
+            </p>
           ) : null}
-          <p className="text-[10.5px] leading-relaxed text-faint">
+          <p className="text-[13px] leading-5 text-muted">
             An override never edits history. The original machine decision is retained and
             stamped with your name; a new record carrying the new decision is appended to
             the chain.
