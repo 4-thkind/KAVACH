@@ -29,12 +29,10 @@ export function Nav() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-base">
       <div className="shell flex h-16 items-center gap-8">
-        <Link href="/" className="flex shrink-0 items-baseline gap-2">
+        <Link href="/" className="flex shrink-0 items-center gap-2.5">
+          <ShieldMark />
           <span className="text-[22px] font-bold leading-none tracking-tight text-ink">
             Kavach
-          </span>
-          <span className="hidden text-[13px] font-normal leading-none text-muted sm:inline">
-            Risk
           </span>
         </Link>
 
@@ -57,7 +55,8 @@ export function Nav() {
 
         <div className="ml-auto flex items-center gap-3">
           <ApiDot health={health} />
-          <span className="hidden rounded-pill bg-ink px-4 py-2.5 text-[14px] font-medium leading-4 text-white md:inline-block">
+          <span className="hidden items-center gap-1.5 text-[13px] font-medium uppercase leading-4 tracking-[0.06em] text-faint md:inline-flex">
+            <span className="h-1.5 w-1.5 rounded-pill bg-hold" />
             {health?.money_adapter.razorpay_enabled ? "Razorpay test mode" : "Test mode"}
           </span>
           <button
@@ -89,6 +88,22 @@ export function Nav() {
         </nav>
       ) : null}
     </header>
+  );
+}
+
+/** Brand mark: a hexagon standing in for the shield outline, ink-filled to match the duet. */
+function ShieldMark() {
+  return (
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+      <polygon
+        points="13,1 24,7 24,19 13,25 2,19 2,7"
+        className="fill-ink"
+      />
+      <path
+        d="M13 6.5l6 2.2v4.6c0 3.7-2.5 6.2-6 7.4-3.5-1.2-6-3.7-6-7.4V8.7z"
+        className="fill-surface"
+      />
+    </svg>
   );
 }
 

@@ -188,7 +188,7 @@ export default function BatchPage() {
               <Download size={15} /> Audit JSONL
             </a>
             {batch ? (
-              <Button variant="ghost" onClick={() => { setBatch(null); setNote(null); }}>
+              <Button variant="subtle" onClick={() => { setBatch(null); setNote(null); }}>
                 Back to database view
               </Button>
             ) : null}

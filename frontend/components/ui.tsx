@@ -11,6 +11,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { clsx, type ClassValue } from "clsx";
 import { X } from "lucide-react";
 import * as React from "react";
+import { createPortal } from "react-dom";
 import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
@@ -54,7 +55,6 @@ const buttonStyles = cva(
         outline: "border border-line bg-surface text-ink hover:bg-soft",
         // The grey tertiary pill.
         subtle: "bg-soft text-ink hover:bg-line",
-        ghost: "text-muted hover:bg-soft hover:text-ink",
         danger: "border border-ink bg-surface text-ink hover:bg-ink hover:text-white",
         success: "border border-allow bg-surface text-allow hover:bg-allow hover:text-white",
       },
@@ -186,28 +186,57 @@ export function RiskMeter({ value, width = 56 }: { value: number; width?: number
   );
 }
 
-/** Hover explanation. Pure CSS — no popper, no portal, no dependency. */
+/**
+ * Hover explanation. Portaled to <body> and positioned in fixed coordinates so it
+ * escapes table cards' `overflow-hidden` and never runs off the right edge of the
+ * viewport — both of which clipped it when it lived inline inside the trigger.
+ */
 export function Why({ reasons, label = "Why?" }: { reasons: string[]; label?: string }) {
+  const triggerRef = React.useRef<HTMLSpanElement>(null);
+  const [pos, setPos] = React.useState<{ top: number; left: number } | null>(null);
+  const panelWidth = 420;
+
+  const open = () => {
+    const r = triggerRef.current?.getBoundingClientRect();
+    if (!r) return;
+    const left = Math.min(r.left, window.innerWidth - panelWidth - 16);
+    setPos({ top: r.bottom + 8, left: Math.max(16, left) });
+  };
+  const close = () => setPos(null);
+
   if (!reasons?.length) return null;
   return (
-    <span className="group relative inline-block">
-      <span className="cursor-help rounded-pill bg-soft px-2.5 py-1 text-[13px] leading-4 font-medium text-ink hover:bg-line">
+    <>
+      <span
+        ref={triggerRef}
+        onMouseEnter={open}
+        onMouseLeave={close}
+        className="cursor-help rounded-pill bg-soft px-2.5 py-1 text-[13px] leading-4 font-medium text-ink hover:bg-line"
+      >
         {label}
       </span>
-      <span className="pointer-events-none absolute left-0 top-full z-50 mt-2 hidden w-[420px] max-w-[70vw] rounded-xl border border-line bg-surface p-5 text-left shadow-pop group-hover:block">
-        <span className="mb-3 block text-[12px] font-medium uppercase leading-5 tracking-[0.08em] text-muted">
-          Contributing reasons
-        </span>
-        <ul className="space-y-2">
-          {reasons.map((r, i) => (
-            <li key={i} className="flex gap-3 text-[14px] leading-5 text-ink">
-              <span className="mt-2 h-1 w-1 shrink-0 rounded-pill bg-ink" />
-              <span>{r}</span>
-            </li>
-          ))}
-        </ul>
-      </span>
-    </span>
+      {pos
+        ? createPortal(
+            <div
+              style={{ top: pos.top, left: pos.left, width: `min(${panelWidth}px, 90vw)` }}
+              className="pointer-events-none fixed z-50 rounded-xl border border-line bg-surface p-5 text-left shadow-pop"
+            >
+              <span className="mb-3 block text-[12px] font-medium uppercase leading-5 tracking-[0.08em] text-muted">
+                Contributing reasons
+              </span>
+              <ul className="space-y-2">
+                {reasons.map((r, i) => (
+                  <li key={i} className="flex gap-3 text-[14px] leading-5 text-ink">
+                    <span className="mt-2 h-1 w-1 shrink-0 rounded-pill bg-ink" />
+                    <span>{r}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>,
+            document.body
+          )
+        : null}
+    </>
   );
 }
 
@@ -336,7 +365,8 @@ export function ErrorBox({ message }: { message: string }) {
 
 export function TestModeBadge({ mode }: { mode?: string }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-pill bg-ink px-4 py-2.5 text-[14px] font-medium leading-4 text-white">
+    <span className="inline-flex items-center gap-1.5 text-[13px] font-medium uppercase leading-4 tracking-[0.06em] text-faint">
+      <span className="h-1.5 w-1.5 rounded-pill bg-hold" />
       {mode ?? "Test mode"}
     </span>
   );
